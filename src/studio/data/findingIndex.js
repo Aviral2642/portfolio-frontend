@@ -6,12 +6,15 @@ export const families = {
   isolation: {label: 'Sandbox isolation', accent: '#ffb84a', seed: 11.3},
   memory: {label: 'Memory safety', accent: '#5cf2b0', seed: 17.9},
   data: {label: 'Data access', accent: '#ff73d0', seed: 23.5},
+  availability: {label: 'Denial of service', accent: '#ff8668', seed: 31.7},
   protocol: {label: 'Protocol desync', accent: '#9d7bff', seed: 29.1},
 };
 
 // Each case has its own colour, hero field and seed; the family supplies the class label.
 const looks = {
   'CVE-2026-33017': {accent: '#ff5630', mode: 5, seed: 2.3},
+  'CVE-2026-121991': {accent: '#42e5cd', mode: 3, seed: 13.7},
+  'CVE-2026-141404': {accent: '#ff8668', mode: 4, seed: 7.4},
   'CVE-2026-129289': {accent: '#a98bff', mode: 4, seed: 8.2},
   'CVE-2026-115563': {accent: '#4fd4ff', mode: 1, seed: 1.1},
   'CVE-2026-104850': {accent: '#7d94ff', mode: 1, seed: 4.6},
@@ -26,6 +29,8 @@ export const themeOf = finding => ({...families[finding.family], ...looks[findin
 
 export const findingIndex = [
   {"id":"CVE-2026-33017","product":"Langflow","family":"execution","score":9.3,"severity":"Critical","title":"Unauthenticated remote code execution","line":"One request with no login could run Python on the server behind an AI workflow platform.","flags":["CISA KEV","Exploited in the wild"]},
+  {"id":"CVE-2026-121991","product":"Apache HTTP Server","family":"memory","score":7.4,"severity":"High","title":"Use-after-free in mod_ssl client certificate checks","line":"Apache could accept an unverified client certificate or crash a child process after an HTTP request ended.","flags":["Co-reported"]},
+  {"id":"CVE-2026-141404","product":"Apache HTTP Server","family":"availability","score":7.5,"severity":"High","title":"Denial of service in mod_http2 stream handling","line":"An assertion in mod_http2 could abort a child process and disconnect other clients it served.","flags":["Sole reporter"]},
   {"id":"CVE-2026-129289","product":"PHP","family":"protocol","score":9.2,"severity":"Critical","title":"PHP-FPM request smuggling through an unread request body","line":"Bytes an application never read were taken by PHP-FPM as the next request, one the web server never sent.","flags":["Co-reported"]},
   {"id":"CVE-2026-115563","product":"MCP Python SDK","family":"identity","score":7.5,"severity":"High","title":"OAuth credentials sent to the wrong issuer","line":"A malicious MCP server could tell the SDK’s OAuth client where to send credentials that were issued by someone else.","flags":["Co-reported"]},
   {"id":"CVE-2026-104850","product":"MCP TypeScript SDK","family":"identity","score":7.5,"severity":"High","title":"Stored OAuth credentials followed the server’s directions","line":"The TypeScript client would present saved credentials to whichever authorization server an MCP server named.","flags":["Co-reported"]},

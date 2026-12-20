@@ -204,11 +204,11 @@ function View({finding, index}) {
     {f.press?.length > 0 && <section className="cv-press st-section st-pad" id="cv-press" aria-labelledby="cv-press-title">
       <div className="st-head">
         <div><p className="st-meta" data-index="04" data-fade>Coverage</p><h2 id="cv-press-title" className="st-display" data-rise>Who wrote<br/><em>about it.</em></h2></div>
-        <p className="st-head-side" data-fade>{f.press.length === 1 ? 'One outside research team published its own analysis of this vulnerability.' : `${f.press.length} publications and research teams wrote about this vulnerability.`}</p>
+        <p className="st-head-side" data-fade>{f.press.length === 1 ? 'One external report on this finding.' : `${f.press.length} articles, analyses and notices about this finding.`}</p>
       </div>
       <ul className="cv-press-grid">
         {f.press.map(p => <li key={p.url} data-fade><a href={p.url} target="_blank" rel="noopener noreferrer" data-cursor="Read">
-          <span className="st-meta">{fmt(p.date) || host(p.url)}</span>
+          <span className="st-meta">{[fmt(p.date), p.kind].filter(Boolean).join(' · ') || host(p.url)}</span>
           <strong className="st-display">{p.outlet}</strong>
           <p>{p.title}</p><Arrow/>
         </a></li>)}

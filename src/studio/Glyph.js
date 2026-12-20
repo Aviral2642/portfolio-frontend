@@ -35,6 +35,12 @@ const marks = {
     <path d="M8 96 112 24" className="g-hot"/>
     <circle cx="60" cy="60" r="5" className="g-fill"/>
   </>,
+  // several clients sharing a failed process
+  availability: <>
+    <path d="M8 30h30v60H8M8 60h30M38 60h12M70 60h42"/>
+    <path d="M52 48l16 24m0-24L52 72" className="g-hot"/>
+    {[30, 60, 90].map(y => <circle key={y} cx="8" cy={y} r="4" className="g-fill"/>)}
+  </>,
   // one record on a wire, and a second request hidden inside it
   protocol: <>
     <path d="M6 60h108" className="g-dash"/>

@@ -453,8 +453,82 @@ const php = {
   },
 };
 
+// Show which resources outlive the request or stream. No traffic leaves the page.
+const ssl = {
+  focus: [18.5, 50, 50, 81.5],
+  impact: 3.45,
+  acts: [
+    {label: 'Connection', text: 'One TLS connection can carry several HTTP requests.'},
+    {label: 'Policy', text: 'A protected directory asks for a client certificate. Apache links this request to the connection for the check.'},
+    {label: 'Cleanup', text: 'The request ends. Apache releases its memory, but the open connection still points to it.'},
+    {label: 'Identity', text: 'A later certificate check can use the expired reference. Apache can accept an unverified identity or crash.'},
+  ],
+  Stage: () => <>
+    <Wires>
+      <W k="w-tls" d="M30 15 H37"/><W k="w-ref" d="M50 19 V30"/>
+      <W k="w-check" d="M63 15 H70"/>
+    </Wires>
+    <div className="dm-card s-client" style={P(4, 22, 26)}><h5>Client</h5>
+      <code className="dm-l">HTTP/1.1 request</code><code className="dm-l">Protected directory</code>
+    </div>
+    <div className="dm-card s-tls" style={P(37, 22, 26)}><h5>TLS connection</h5>
+      <code className="dm-l">Status · <b>open</b></code><code className="dm-l">Client certificate required</code>
+    </div>
+    <div className="dm-card s-request" style={P(37, 60, 26)}><h5>Request memory</h5>
+      <code className="dm-l"><Swap a="In use" b="Released"/></code>
+    </div>
+    <span className="dm-chip is-hot s-stale" style={P(51, 46)}>Stale reference</span>
+    <div className="dm-card s-check" style={P(70, 22, 26)}><h5>mod_ssl</h5>
+      <code className="dm-l">Certificate verification</code><code className="dm-l"><i>Request no longer valid</i></code>
+    </div>
+    <span className="dm-chip is-hot s-impact" style={P(70, 60)}>Access bypass or crash</span>
+  </>,
+  build(tl, q, A) {
+    show(tl, q, '.s-client', 0); draw(tl, q, '.w-tls', .5);
+    show(tl, q, '.s-tls', 1); draw(tl, q, '.w-ref', 1.25); show(tl, q, '.s-request', 1.45);
+    swap(tl, q, '.s-request', 2); glow(tl, q, '.s-request', 2.2, A); pop(tl, q, '.s-stale', 2.42);
+    draw(tl, q, '.w-check', 3); show(tl, q, '.s-check', 3.2); pop(tl, q, '.s-impact', 3.52);
+  },
+};
+
+const http2 = {
+  focus: [18.5, 50, 81.5, 18.5],
+  impact: 2.6,
+  acts: [
+    {label: 'Clients', text: 'Three clients have separate connections to the same Apache child process.'},
+    {label: 'Stream', text: 'One HTTP/2 stream closes its input. The other connections are still active.'},
+    {label: 'Assertion', text: 'The stream handler still expects open input. An assertion fails and the child process aborts.'},
+    {label: 'Disconnect', text: 'The two unrelated clients also lose their connections. The fix keeps the error local to the closed stream.'},
+  ],
+  Stage: () => <>
+    <Wires>
+      <W k="w-first" d="M29 12 H39"/><W k="w-other" d="M29 25 H67 V17 H71"/><W k="w-other" d="M29 38 H67 V17 H71"/>
+      <W k="w-fail" d="M61 12 H71"/>
+    </Wires>
+    {['A', 'B', 'C'].map((name, i) => <div key={name} className="dm-card s-client" style={P(5, 17 + i * 26, 24)}>
+      <h5>Client {name}</h5><code className="dm-l"><Swap a="Connected" b="Disconnected"/></code>
+    </div>)}
+    <div className="dm-box s-box" style={P(35, 7, 63, 86)}><h5>Shared child process</h5></div>
+    <div className="dm-card s-stream" style={P(39, 16, 22)}><h5>HTTP/2 stream</h5>
+      <code className="dm-l">Input · <Swap a="open" b="closed"/></code>
+    </div>
+    <div className="dm-card s-worker" style={P(71, 16, 24)}><h5>mod_http2</h5>
+      <code className="dm-l">Expected open input</code><code className="dm-l"><i>Assertion failed</i></code>
+    </div>
+    <span className="dm-chip is-hot s-abort" style={P(73, 55)}>Process aborted</span>
+  </>,
+  build(tl, q, A) {
+    show(tl, q, '.s-client, .s-box', 0); draw(tl, q, '.w-first, .w-other', .42);
+    show(tl, q, '.s-stream', 1); swap(tl, q, '.s-stream', 1.4); fade(tl, q, '.w-first', 1.5, 0);
+    draw(tl, q, '.w-fail', 2); show(tl, q, '.s-worker', 2.2); glow(tl, q, '.s-worker', 2.4, A); pop(tl, q, '.s-abort', 2.6);
+    fade(tl, q, '.w-other, .w-fail', 3, 0); swap(tl, q, '.s-client', 3.2);
+  },
+};
+
 export default {
   'CVE-2026-33017': langflow,
+  'CVE-2026-121991': ssl,
+  'CVE-2026-141404': http2,
   'CVE-2026-129289': php,
   'CVE-2026-115563': mcpPython,
   'CVE-2026-104850': mcpTypescript,

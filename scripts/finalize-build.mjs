@@ -9,6 +9,7 @@ import {readFile, writeFile, mkdir, rm} from 'node:fs/promises';
 const {findings} = await import('../src/studio/data/findings.js');
 const {SITE, HOME_TITLE, HOME_DESCRIPTION, caseTitle, caseDescription, caseUrl} = await import('../src/studio/data/caseMeta.js');
 const {families} = await import('../src/studio/data/findingIndex.js');
+const {media} = await import('../src/studio/data/media.js');
 const {projects} = await import('../src/data/projects.js');
 const {speaking} = await import('../src/data/speaking.js');
 const {research} = await import('../src/data/research.js');
@@ -81,6 +82,7 @@ const homePre = `
     link('https://csrc.nist.gov/projects/olir/informative-reference-catalog/details?referenceId=198', 'NIST OLIR contribution: OWASP LLM Top 10 v2.0 mapped to NIST CSF 2.0'),
     'RSA Security Scholar 2025', 'OSCP and CCSK v5', 'Cybersecurity Innovator of the Year, BSides Bangalore',
   ])}</section>
+<section id="press"><h2>In the news</h2>${list(media.map(p => link(p.url, `${p.outlet} · ${p.detail}`)))}</section>
 <section><h2>Work experience</h2>${list([
     'Amazon. Security Engineer, Ads Security. Sunnyvale, California. August 2025 to present.',
     'Penn State University. Teaching Assistant, red teaming and CTFs. 2023 to 2024.',
@@ -115,7 +117,7 @@ for (const f of findings) {
 <h2>How it works, step by step</h2>${list(f.path.map(s => `<strong>${esc(s.actor)}.</strong> ${esc(s.action)}`), 'ol')}
 <h3>Root cause</h3><p>${esc(f.rootCause)}</p><h3>The trust boundary that failed</h3><p>${esc(f.boundary)}</p><h3>The fix</h3><p>${esc(f.fix)}</p>
 <h2>Timeline</h2>${list(f.timeline.map(e => `<time datetime="${iso(e.date)}">${e.date}</time>: ${esc(e.event)} (${link(e.url, 'source')})`), 'ol')}
-${f.press?.length ? `<h2>Coverage</h2>${list(f.press.map(p => `${esc(p.outlet)}: ${link(p.url, p.title)}${p.date ? ` (${p.date})` : ''}`))}` : ''}
+${f.press?.length ? `<h2>Coverage</h2>${list(f.press.map(p => `${esc(p.outlet)}: ${link(p.url, p.title)}${p.kind ? ' · ' + esc(p.kind) : ''}${p.date ? ` (${p.date})` : ''}`))}` : ''}
 <h2>Evidence and references</h2>${list(f.evidence.map(e => `${esc(e.kind)}: ${link(e.url, e.label)}`))}
 <h2>The broader pattern: ${esc(f.pattern.title)}</h2><p>${esc(f.pattern.text)}</p></article>
 <aside><h2>More findings by Aviral Srivastava</h2>${list(others.map(findingLine))}</aside>`;

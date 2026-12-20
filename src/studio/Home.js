@@ -7,6 +7,7 @@ import Glyph from './Glyph';
 import {preloadCase} from './caseRoute';
 import {HOME_TITLE} from './data/caseMeta';
 import {findingIndex as findings, themeOf} from './data/findingIndex';
+import {media, scholarProfile} from './data/media';
 import {projects} from '../data/projects';
 import {speaking} from '../data/speaking';
 import {research} from '../data/research';
@@ -183,7 +184,7 @@ function Recognition() {
     ['2026', 'CISA Known Exploited Vulnerabilities', 'CVE-2026-33017 added to the federal catalog', sources.kev],
     ['2026', 'NIST OLIR contribution', 'OWASP LLM Top 10 v2.0 mapped to NIST CSF 2.0, in the NIST catalog', 'https://csrc.nist.gov/projects/olir/informative-reference-catalog/details?referenceId=198'],
     ['', 'MITRE CWE / CAPEC submissions', 'In review. Not presented as accepted standards.', github],
-    ['2025', 'RSA Security Scholar', 'RSA Conference', '/resume.pdf'],
+    ['2025', 'RSA Security Scholar', 'RSA Conference', scholarProfile],
     ['', 'OSCP · CCSK v5', 'Offensive Security, Cloud Security Alliance', '/resume.pdf'],
     ['', 'Cybersecurity Innovator of the Year', 'BSides Bangalore', '/resume.pdf'],
   ];
@@ -199,6 +200,19 @@ function Recognition() {
         {rows.map(([year, name, detail, href]) => <li key={name} data-fade>
           <a href={href} target="_blank" rel="noopener noreferrer">
             <span className="st-meta">{year || '·'}</span><strong>{name}</strong><span>{detail}</span><Arrow/>
+          </a>
+        </li>)}
+      </ul>
+    </div>
+    <div className="rec-body st-pad" id="press">
+      <div>
+        <p className="st-meta" data-fade>Selected coverage</p>
+        <h2 className="st-lead" data-rise>In the news.</h2>
+      </div>
+      <ul className="rec-list">
+        {media.map(({year, outlet, detail, url}) => <li key={url} data-fade>
+          <a href={url} target="_blank" rel="noopener noreferrer" data-cursor="Read">
+            <span className="st-meta">{year}</span><strong>{outlet}</strong><span>{detail}</span><Arrow/>
           </a>
         </li>)}
       </ul>

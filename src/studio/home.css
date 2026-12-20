@@ -108,6 +108,7 @@
 .rec-word span { display: block; background: linear-gradient(100deg, #8a6524 0%, #f6dc9c 34%, #c9973f 52%, #fff1c9 70%, #a4782c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-inline: var(--gutter); }
 .rec-word span + span { align-self: flex-end; -webkit-text-stroke: 1px var(--gold); background: none; color: transparent; opacity: .75; }
 .rec-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(2rem, 7vw, 8rem); align-items: start; }
+.rec-body + .rec-body { margin-top: clamp(4rem, 8vw, 9rem); }
 .rec-body .st-meta[data-index]::before { content: attr(data-index); color: var(--accent); margin-right: 1.4em; }
 .rec-body .st-lead { margin-top: 1.6rem; max-width: 22ch; }
 .rec-note { margin-top: 1.6rem; max-width: 40ch; line-height: 1.7; text-transform: none; letter-spacing: .02em; }

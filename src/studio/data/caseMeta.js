@@ -11,4 +11,4 @@ export const caseDescription = finding => {
   return text.length > 300 ? `${finding.line} ${score}`.trim() : text;
 };
 export const HOME_TITLE = 'Aviral Srivastava | AI Infrastructure Security Researcher';
-export const HOME_DESCRIPTION = 'Security engineer and researcher. Vulnerability research in AI infrastructure and systems: Langflow (CISA KEV), PHP-FPM, MCP SDKs, vLLM. Pwnie Awards 2026 nominee.';
+export const HOME_DESCRIPTION = 'Security engineer and researcher. Vulnerability research in AI infrastructure and systems: Langflow (CISA KEV), Apache HTTP Server, PHP-FPM, MCP SDKs, vLLM. Pwnie Awards 2026 nominee.';
