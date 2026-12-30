@@ -1,4 +1,4 @@
-import{E as e,y as t}from"./index-BgLCTvm-.js";import{t as n}from"./styled-components.browser.esm-a_iVsNul.js";var r=n`
+import{M as e}from"./index-CasuB_jD.js";import{t}from"./styled-components.browser.esm-pMvWhpg_.js";import{t as n}from"./jsx-runtime-Dn_YclF2.js";var r=t`
   @font-face {font-family:'Anton';src:url('/fonts/anton-regular.woff2') format('woff2'),url('/fonts/anton-regular.ttf') format('truetype');font-display:swap;font-weight:400;}
   @font-face {
     font-family: 'Manrope';
@@ -124,4 +124,4 @@ import{E as e,y as t}from"./index-BgLCTvm-.js";import{t as n}from"./styled-compo
     80% { transform: translate(3%, 35%); }
     90% { transform: translate(-10%, 10%); }
   }
-`,i=t();function a(){return(0,i.jsxs)(i.Fragment,{children:[(0,i.jsx)(r,{}),(0,i.jsx)(e,{})]})}export{a as default};
+`,i=n();function a(){return(0,i.jsxs)(i.Fragment,{children:[(0,i.jsx)(r,{}),(0,i.jsx)(e,{})]})}export{a as default};
