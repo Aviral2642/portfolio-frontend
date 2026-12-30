@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'r
 import Shell from './studio/Shell';
 import Home from './studio/Home';
 import {preloadCase} from './studio/caseRoute';
-import {HOME_DESCRIPTION, HOME_TITLE} from './studio/data/caseMeta';
+import {HOME_DESCRIPTION, HOME_TITLE, SITE} from './studio/data/caseMeta';
 import {preloadArchive} from './designer/archiveRoute';
 
 const ExploitsPage = lazy(preloadArchive);
@@ -27,6 +27,10 @@ function RouteMetadata() {
     document.title = title;
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
     const set = (selector, value) => document.querySelector(selector)?.setAttribute('content', value);
+    const image = `${SITE}/og/home.jpg`;
+    set('meta[property="og:image"]', image); set('meta[name="twitter:image"]', image);
+    set('meta[property="og:image:alt"]', title);
+    set('meta[property="og:type"]', archive ? 'website' : 'profile');
     set('meta[property="og:title"]', title); set('meta[property="og:url"]', url); set('meta[property="og:description"]', description);
     set('meta[name="twitter:title"]', title); set('meta[name="twitter:description"]', description);
     set('meta[name="description"]', description);

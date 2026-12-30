@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const build=path.join(root,'build');
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.ttf':'font/ttf','.pdf':'application/pdf','.webm':'video/webm','.mp4':'video/mp4','.json':'application/json'};
+const types={'.mp3':'audio/mpeg','.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.ttf':'font/ttf','.pdf':'application/pdf','.webm':'video/webm','.mp4':'video/mp4','.json':'application/json'};
 const reviews=new Map([
   ['/__review',path.join(root,'output/playwright/designer-review.html')],
   ['/__review/motion.webm',path.join(root,'output/playwright/designer-motion.webm')],

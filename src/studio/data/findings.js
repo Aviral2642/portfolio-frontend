@@ -1,6 +1,7 @@
 // Published disclosures. Every date, score, version and article below was read
 // from the public source linked next to it (advisory, CVE record, NVD, vendor
 // release, publication). Sections with no data are not rendered.
+import {checkPoint, creditFor, ine, sourceFor, unit42} from './impact.js';
 import {blogPosts} from '../../data/blog.js';
 
 const post = id => blogPosts.find(p => p.id === id)?.url;
@@ -9,6 +10,13 @@ const nvd = id => `https://nvd.nist.gov/vuln/detail/${id}`;
 
 export {families, themeOf} from './findingIndex.js';
 
+const authentik = 'https://github.com/goauthentik/authentik/security/advisories/GHSA-55mc-jpww-xm3p';
+const vulncheck = 'https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization';
+const samba = creditFor('Samba');
+const sambaRelease = 'https://www.samba.org/samba/history/samba-4.25.4.html';
+const ubuntu = creditFor('Canonical');
+const calCsic = sourceFor('California');
+const garnet = sourceFor('Ghana');
 const apache = id => `https://httpd.apache.org/security/vulnerabilities_24.html#${id}`;
 const sslFix = 'https://github.com/apache/httpd/commit/3223ae017bad2f5b205216213e72be7ae90ce378';
 const h2Fix = 'https://github.com/apache/httpd/commit/745c92ee391d70dafc746d50426a8007e4608fe4';
@@ -32,7 +40,7 @@ export const findings = [
       {label: 'Public advisory', url: 'https://github.com/langflow-ai/langflow/security/advisories/GHSA-vwmf-pq79-vjvx'},
       {label: 'Vendor fix merged', url: 'https://github.com/langflow-ai/langflow/pull/12160'},
       {label: 'Pwnie Awards nominee', url: 'https://news.risky.biz/risky-bulletin-pwnie-awards-2026-winners/'},
-      {label: 'Lab recreation', url: 'https://ine.com/blog/they-patched-the-door-but-left-the-window-open-inside-langflows-cve-2026-33017'},
+      {label: 'Lab recreation', url: ine},
       {label: 'Detection rules', url: 'https://cloud.projectdiscovery.io/library/CVE-2026-33017'},
     ],
     summary: {
@@ -65,10 +73,16 @@ export const findings = [
       {date: '2026-03-26', event: 'JFrog reports that Langflow 1.8.2 is still exploitable', url: 'https://research.jfrog.com/post/langflow-latest-version-was-not-fixed/'},
       {date: '2026-04-14', event: 'Langflow 1.9.0, the fixed version, is released', url: 'https://github.com/langflow-ai/langflow/releases/tag/v1.9.0'},
       {date: '2026-06-23', event: 'Trend Micro documents a Monero mining campaign built on the flaw', url: 'https://www.trendmicro.com/en_us/research/26/f/from-langflow-to-monero-inside-cve-2026-33017-cryptominer.html'},
+      {date: '2026-07-30', event: 'Unit 42 reports that an AI agent tried and failed to exploit this CVE', url: unit42},
       {date: '2026-08', event: 'Listed as a nominee for Best Server-Side Cloud Bug at the 2026 Pwnie Awards', url: 'https://news.risky.biz/risky-bulletin-pwnie-awards-2026-winners/'},
-      {date: '2026-09-15', event: 'INE publishes a walkthrough with a hands-on lab', url: 'https://ine.com/blog/they-patched-the-door-but-left-the-window-open-inside-langflows-cve-2026-33017'},
+      {date: '2026-09-15', event: 'INE publishes a walkthrough with a hands-on lab', url: ine},
     ],
     press: [
+      {outlet: 'Unit 42', title: 'Palo Alto Networks documents an AI agent’s failed attempt to exploit the Langflow flaw', url: unit42, date: '2026-07-30', kind: 'Incident report'},
+      {outlet: 'BleepingComputer', title: 'Reporting on the AI agent campaign investigated by Unit 42', url: 'https://www.bleepingcomputer.com/news/security/hacker-uses-deepseek-ai-to-autonomously-attack-vulnerable-servers/', date: '2026-07-31', kind: 'Follow-up'},
+      {outlet: 'COFFSec', title: 'Langflow among ten impactful CVEs of 2026', url: 'https://coffsec.medium.com/the-10-impactful-cves-of-2026-and-how-each-one-worked-4ae7aa35ec63', date: '2026-12-15', kind: 'Year in review'},
+      {outlet: 'Dark Reading', title: 'Critical flaw in Langflow AI platform under attack', url: 'https://www.darkreading.com/vulnerabilities-threats/critical-flaw-langflow-ai-platform-under-attack', date: '2026-03-26'},
+      {outlet: 'Check Point', title: 'IPS protection for the Langflow vulnerability', url: checkPoint, date: '2026-03-23', kind: 'Protection'},
       {outlet: 'Sysdig', title: 'CVE-2026-33017: How attackers compromised Langflow AI pipelines in 20 hours', url: 'https://www.sysdig.com/blog/cve-2026-33017-how-attackers-compromised-langflow-ai-pipelines-in-20-hours', date: '2026-03-19'},
       {outlet: 'The Hacker News', title: 'Critical Langflow Flaw CVE-2026-33017 Triggers Attacks within 20 Hours of Disclosure', url: 'https://thehackernews.com/2026/03/critical-langflow-flaw-cve-2026-33017.html', date: '2026-03-20', kind: 'Quoted'},
       {outlet: 'SecurityWeek', title: 'Critical Langflow Vulnerability Exploited Hours After Public Disclosure', url: 'https://www.securityweek.com/critical-langflow-vulnerability-exploited-hours-after-public-disclosure/', date: '2026-03-20'},
@@ -85,9 +99,13 @@ export const findings = [
       {outlet: 'Trend Micro', title: 'From Langflow to Monero: Inside CVE-2026-33017 Cryptominer', url: 'https://www.trendmicro.com/en_us/research/26/f/from-langflow-to-monero-inside-cve-2026-33017-cryptominer.html', date: '2026-06-23'},
       {outlet: 'The Hacker News', title: 'Langflow RCE Exploited to Deploy Monero Miner on Exposed AI App Endpoints', url: 'https://thehackernews.com/2026/06/langflow-rce-exploited-to-deploy-monero.html', date: '2026-06-30'},
       {outlet: 'Wazuh', title: 'Detecting Langflow CVE-2026-33017 exploitation with Wazuh', url: 'https://wazuh.com/blog/detecting-cve-2026-33017-exploitation-in-langflow-with-wazuh/', date: '2026-08-20'},
-      {outlet: 'INE', title: 'They Patched the Door but Left the Window Open: Inside Langflow’s CVE-2026-33017', url: 'https://ine.com/blog/they-patched-the-door-but-left-the-window-open-inside-langflows-cve-2026-33017', date: '2026-09-15'},
+      {outlet: 'INE', title: 'They Patched the Door but Left the Window Open: Inside Langflow’s CVE-2026-33017', url: ine, date: '2026-09-15'},
+      {outlet: 'Security Boulevard', title: 'How Langflow, LangChain and LiteLLM exposed risks in AI infrastructure', url: creditFor('Security Boulevard'), date: '2026-04-09', kind: 'Named credit'},
+      {outlet: 'TheCyberThrone', title: 'CISA adds Langflow and Trivy bugs to KEV Catalog', url: creditFor('TheCyberThrone'), date: '2026-03-27', kind: 'Named credit'},
+      {outlet: 'IT BOLTWISE', title: 'Kritische Sicherheitslücke in Langflow', url: 'https://www.it-boltwise.de/kritische-sicherheitsluecke-in-langflow-exploits-innerhalb-von-20-stunden.html', date: '2026-03-20', kind: 'Named credit'},
+      {outlet: 'Cybersecurity Insight', title: 'CVE-2026-33017 in Langflow actively abused within 20 hours of public release', url: 'https://cybersecurityinsight.us/index.php/en/component/content/article/cve-2026-33017-in-langflow-actively-abused-within-20-hours-of-public-release?Itemid=220&catid=13', date: '2026-03-20', kind: 'Named credit'},
       {outlet: 'Security Buzz', title: 'AI Pipeline Code Flaw Exposes Patch Cycle Times', url: 'https://securitybuzz.com/cybersecurity-news/ai-pipeline-code-flaw-exposes-patch-cycle-times/', date: '2026-04-03', kind: 'Quoted'},
-      {outlet: 'iThome', title: '大型語言模型開發工具Langflow存在重大漏洞，未經驗證的攻擊者可用於執行任意程式碼', url: 'https://www.ithome.com.tw/news/174606', date: '2026-03-24', kind: 'Named credit'},
+      {outlet: 'iThome', title: '大型語言模型開發工具Langflow存在重大漏洞，未經驗證的攻擊者可用於執行任意程式碼', url: sourceFor('Taiwan'), date: '2026-03-24', kind: 'Named credit'},
       {outlet: 'iThome', title: 'Langflow重大漏洞甫公布就遭到利用', url: 'https://www.ithome.com.tw/news/174608', date: '2026-03-24', kind: 'Named credit'},
       {outlet: 'iThome', title: '資安日報 · March 25 security roundup', url: 'https://www.ithome.com.tw/news/174673', date: '2026-03-25', kind: 'Roundup'},
       {outlet: 'Trend Micro Taiwan', title: '資安新聞週報 · Weekly security news citing iThome’s Langflow coverage', url: 'https://blog.trendmicro.com.tw/?p=91523', date: '2026-03-27', kind: 'Roundup'},
@@ -109,6 +127,7 @@ export const findings = [
       {outlet: 'Cloud Security Alliance', title: 'Agentic AI framework CVEs under active exploitation', url: 'https://labs.cloudsecurityalliance.org/agentic/csa-research-note-agentic-framework-cves-20260328/', date: '2026-04-02', kind: 'AI-assisted notes'},
     ],
     evidence: [
+      {kind: 'Credit', label: 'Cloud Security Alliance research note naming me as the discoverer', url: creditFor('Cloud Security Alliance')},
       {kind: 'Database', label: 'Snyk vulnerability record', url: 'https://security.snyk.io/vuln/SNYK-PYTHON-LANGFLOWBASE-15680351'},
       {kind: 'Advisory', label: 'GitHub Security Advisory GHSA-vwmf-pq79-vjvx', url: 'https://github.com/langflow-ai/langflow/security/advisories/GHSA-vwmf-pq79-vjvx'},
       {kind: 'Patch', label: 'Fix: prevent RCE via data parameter in build_public_tmp', url: 'https://github.com/langflow-ai/langflow/pull/12160'},
@@ -116,7 +135,7 @@ export const findings = [
       {kind: 'NVD', label: 'National Vulnerability Database entry', url: nvd('CVE-2026-33017')},
       {kind: 'Catalog', label: 'CISA Known Exploited Vulnerabilities', url: 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-33017'},
       {kind: 'Write-up', label: 'How I Found an Unauthenticated RCE in LangFlow', url: post(12)},
-      {kind: 'Lab', label: 'INE hands-on lab and walkthrough', url: 'https://ine.com/blog/they-patched-the-door-but-left-the-window-open-inside-langflows-cve-2026-33017'},
+      {kind: 'Lab', label: 'INE hands-on lab and walkthrough', url: ine},
       {kind: 'Detection', label: 'ProjectDiscovery nuclei template', url: 'https://cloud.projectdiscovery.io/library/CVE-2026-33017'},
       {kind: 'Detection', label: 'Tenable Nessus plugin 303795', url: 'https://www.tenable.com/plugins/nessus/303795'},
       {kind: 'Detection', label: 'Wazuh rules for exploitation attempts', url: 'https://wazuh.com/blog/detecting-cve-2026-33017-exploitation-in-langflow-with-wazuh/'},
@@ -125,6 +144,110 @@ export const findings = [
       title: 'Public does not mean caller-defined.',
       text: 'The endpoint was unauthenticated on purpose, and that was fine while it could only run what an owner had saved. One optional parameter let the anonymous caller supply the thing being run. AI workflow tools execute their own configuration, so any path that turns outside input into configuration is a code execution path.',
     },
+  },
+  {
+    id: 'CVE-2026-160086', product: 'authentik', family: 'identity', score: 9.3, severity: 'Critical',
+    title: 'Login bypass in nginx forward auth',
+    line: 'A protected application could accept reads and writes from someone who had never signed in.',
+    flags: ['Co-reported'],
+    published: '2026-11-25', affected: 'nginx forward auth through 2026.5.8 or 2026.8.6', fixed: '2026.5.9 and 2026.8.7', cwe: 'CWE-436',
+    credit: 'Co-reporter, listed as Aviral2642', vector: 'CVSS 4.0, VulnCheck',
+    entry: 'Proxy outpost', article: post(20),
+    badges: [
+      {label: 'CVE record', url: cve('CVE-2026-160086')},
+      {label: 'Vendor advisory', url: authentik},
+      {label: 'Finder credit', url: vulncheck},
+      {label: 'My write-up', url: post(20)},
+    ],
+    summary: {
+      lead: 'I reported a case where authentik and nginx disagreed about which page a visitor was opening. Only one of them decided whether the visitor had to sign in.',
+      points: [
+        ['Scope', 'The affected setup used nginx to ask authentik whether to allow a request. The vendor limited the advisory to this integration.'],
+        ['Impact', 'Someone without a session could read or change data in an application that relied on the proxy for access control.'],
+        ['Two scores', 'The vendor advisory gives 9.1 under CVSS 3.1. VulnCheck also scored the issue under CVSS 4.0, where it received 9.3.'],
+        ['Remediation', 'Upgrade to the patched release for your branch or a later supported release. Confirm that a signed-out visitor cannot open a protected page.'],
+      ],
+    },
+    path: [
+      {actor: 'Visitor', action: 'The visitor has no active session.', side: OUT},
+      {actor: 'Access policy', action: 'The application requires a signed-in user for this page.', side: IN},
+      {actor: 'Patched gateway', action: 'Access stays blocked until the visitor signs in.', side: IN},
+    ],
+    rootCause: 'The authentication decision and the routing decision used different interpretations of the same URL.',
+    boundary: 'An application behind a proxy relies on the proxy to check access to the exact resource it serves.',
+    fix: 'The November security releases corrected the access check in nginx forward auth. Both maintained release branches received updates.',
+    timeline: [
+      {date: '2026-11-25', event: 'authentik publishes the advisory and credits me alongside the other reporters', url: authentik},
+      {date: '2026-12-26', event: 'VulnCheck publishes CVE-2026-160086 and lists Aviral2642 as a finder', url: cve('CVE-2026-160086')},
+    ],
+    press: [
+      {outlet: 'CyberSIXT', title: 'Follow-up on the authentik login bypass', url: 'https://cybersixt.com/originals/authentik-cve-2026-160086', date: '2026-12-27', kind: 'Reporting'},
+      {outlet: 'ForeThreat', title: 'The two fixes in authentik’s November security releases', url: 'https://forethreat.com/news/authentik-cve-2026-160086-nginx-forward-auth-bypass-dec-2026/', date: '2026-12-26', kind: 'Reporting'},
+      {outlet: 'Rescana', title: 'How the authentik flaws affected protected applications and accounts', url: 'https://www.rescana.com/post/authentik-cve-2026-160087-cve-2026-160086-oauth2-proxy-authentication-bypass-upgrade-now', date: '2026-12-26', kind: 'Analysis'},
+    ],
+    evidence: [
+      {kind: 'Write-up', label: 'My account of the authentik disclosure', url: post(20)},
+      {kind: 'Advisory', label: 'authentik · GHSA-55mc-jpww-xm3p', url: authentik},
+      {kind: 'Credit', label: 'VulnCheck finder list and severity scores', url: vulncheck},
+      {kind: 'CVE record', label: 'CVE-2026-160086', url: cve('CVE-2026-160086')},
+      {kind: 'NVD', label: 'National Vulnerability Database entry', url: nvd('CVE-2026-160086')},
+    ],
+    pattern: {title: 'One URL, two decisions.', text: 'A proxy decides where to send a request. An identity provider decides who can make it. Both decisions have to refer to the same page.'},
+  },
+  {
+    id: 'CVE-2026-135115', product: 'Samba', family: 'identity', score: 8.8, severity: 'High',
+    title: 'Local privilege escalation in Samba RPC',
+    line: 'On a Samba Active Directory domain controller, a local user could gain control of the entire domain.',
+    flags: ['Original reporter'],
+    published: '2026-12-17', affected: 'From Samba 4.2.0 until patched', fixed: '4.23.15, 4.24.11 and 4.25.4', cwe: 'CWE-287',
+    credit: 'Original reporter, Aviral Srivastava', vector: 'CVSS 3.1, Samba',
+    entry: 'Local RPC service', article: post(21),
+    badges: [
+      {label: 'Original reporter', url: samba},
+      {label: 'CVE record', url: cve('CVE-2026-135115')},
+      {label: 'Ubuntu credit', url: ubuntu},
+      {label: 'California advisory', url: calCsic},
+      {label: 'My write-up', url: post(21)},
+    ],
+    summary: {
+      lead: 'I found that Samba could mistake a local user for a privileged system process. The bug dated back to Samba 4.2.0, released in March 2015.',
+      points: [
+        ['Who was at risk', 'The issue required local access to the Samba host. The role of that host determined how far the privileges reached.'],
+        ['Domain controllers', 'A privileged RPC session on a Samba Active Directory domain controller could give the user control over the domain.'],
+        ['Other servers', 'On standalone and member servers, the impact extended to local RPC services, including account management and share settings.'],
+        ['Remediation', 'Install the Samba security update for your distribution or upgrade to a supported release containing the December fixes.'],
+      ],
+    },
+    path: [
+      {actor: 'Local user', action: 'A regular account connects to a local Samba service.', side: OUT},
+      {actor: 'Identity check', action: 'The patched service verifies the operating system identity of the connecting process.', side: IN},
+      {actor: 'RPC service', action: 'An unprivileged process cannot claim a SYSTEM session.', side: IN},
+    ],
+    rootCause: 'Samba relied on a local connection address to decide whether the caller was running as root.',
+    boundary: 'The operating system knows which user owns a process. A local service must verify that identity before granting administrative rights.',
+    fix: 'Samba rejects a claim to the privileged address when the operating system identifies the caller as a non-root process.',
+    timeline: [
+      {date: '2015-03-04', event: 'Samba releases 4.2.0, the first affected version', url: 'https://www.samba.org/samba/history/samba-4.2.0.html'},
+      {date: '2026-12-17', event: 'Samba ships security updates for three branches and names me as the original reporter', url: samba},
+      {date: '2026-12-18', event: 'Canonical credits my discovery in Ubuntu security notice USN-9885-1', url: ubuntu},
+      {date: '2026-12-22', event: 'Red Hat publishes the CVE record with my reporter credit', url: cve('CVE-2026-135115')},
+    ],
+    press: [
+      {outlet: 'California OES', title: 'California’s Cybersecurity Integration Center includes the local RPC flaw in CAL-CSIC-202612-A-020', url: calCsic, date: '2026-12-22', kind: 'Advisory'},
+      {outlet: 'GARNET CSIRT', title: 'Ghana’s research and education network highlights three priority Samba vulnerabilities', url: garnet, date: '2026-12-22', kind: 'Advisory'},
+      {outlet: 'Canonical', title: 'Ubuntu’s Samba security notice credits Aviral Srivastava for the local RPC finding', url: ubuntu, date: '2026-12-18', kind: 'Named credit'},
+      {outlet: 'ForeThreat', title: 'Coverage of the December security updates across three Samba branches', url: 'https://forethreat.com/news/samba-cve-2026-125632-cve-2026-135113-dec-2026/', date: '2026-12-22', kind: 'Reporting'},
+      {outlet: 'Rescana', title: 'Samba domain controller risks in the December release', url: 'https://www.rescana.com/post/samba-cve-2026-135113-cve-2026-125632-ad-dc-ldap-overflow-svcctl-memory-disclosure-upgrade-now', date: '2026-12-21', kind: 'Analysis'},
+    ],
+    evidence: [
+      {kind: 'Write-up', label: 'How I found the 11-year-old Samba flaw', url: post(21)},
+      {kind: 'Credit', label: 'Samba’s original reporter acknowledgment', url: samba},
+      {kind: 'CVE record', label: 'Red Hat’s acknowledgment in CVE-2026-135115', url: cve('CVE-2026-135115')},
+      {kind: 'Vendor', label: 'Red Hat security record', url: 'https://access.redhat.com/security/cve/CVE-2026-135115'},
+      {kind: 'Release', label: 'Samba 4.25.4 security release notes', url: sambaRelease},
+      {kind: 'NVD', label: 'National Vulnerability Database entry', url: nvd('CVE-2026-135115')},
+    ],
+    pattern: {title: 'Local to the machine. Trusted by the domain.', text: 'The same mistake had different consequences on different hosts. On a file server it put local settings at risk. On a domain controller it put every account in the domain at risk.'},
   },
   {
     id: 'CVE-2026-121991', product: 'Apache HTTP Server', family: 'memory', score: 7.4, severity: 'High',
@@ -225,7 +348,7 @@ export const findings = [
     ],
     press: [
       {outlet: 'Valtry', title: 'Apache mod_http2 GOAWAY assertion crash (CVE-2026-141404)', url: 'https://valtry.co.uk/news/apache-mod-http2-goaway-assertion-dos-cve-2026-141404', date: '2026-12-10', kind: 'Named credit'},
-      {outlet: 'KrCERT/CC', title: 'Apache 제품 보안 업데이트 권고', url: 'https://www.krcert.or.kr/kr/bbs/view.do?bbsId=B0000133&categoryCode=&menuNo=205020&nttId=73326&pageIndex=4&searchCnd=1&searchWrd=', date: '2026-12-14', kind: 'Security notice'},
+      {outlet: 'KrCERT/CC', title: 'Apache 제품 보안 업데이트 권고', url: sourceFor('South Korea'), date: '2026-12-14', kind: 'Security notice'},
       {outlet: 'Cyber Security News', title: 'Apache HTTP Server fixes 14 vulnerabilities, including authentication bypass and denial of service', url: 'https://cybersecuritynews.com/apache-http-server-discloses-14-flaws/', date: '2026-12-10'},
       {outlet: 'SecurityOnline', title: 'Apache 2.4.72 security update covers 14 flaws', url: 'https://securityonline.info/apache-2-4-72-security-update-cve-2026-137827/', date: '2026-12-10'},
       {outlet: 'Ubuntu', title: 'USN-9784-1 · Apache HTTP Server vulnerabilities', url: 'https://ubuntu.com/security/notices/USN-9784-1', date: '2026-12-10', kind: 'Security notice'},
@@ -235,6 +358,7 @@ export const findings = [
     evidence: [
       {kind: 'Write-up', label: 'My Apache HTTP Server write-up', url: post(19)},
       {kind: 'Advisory', label: 'Apache HTTP Server security advisory', url: apache('CVE-2026-141404')},
+      {kind: 'Detection', label: 'Tenable Nessus plugin 397523', url: 'https://www.tenable.com/plugins/nessus/397523'},
       {kind: 'Patch', label: 'Discard data when stream input is closed', url: h2Fix},
       {kind: 'CVE record', label: 'CVE-2026-141404', url: cve('CVE-2026-141404')},
       {kind: 'NVD', label: 'National Vulnerability Database entry', url: nvd('CVE-2026-141404')},
@@ -293,7 +417,7 @@ export const findings = [
       {outlet: 'Rhyno', title: 'Two critical PHP remote code execution flaws', url: 'https://rhyno.io/blogs/cybersecurity-news/php-remote-code-execution-flaws-december-2026/', date: '2026-12-18', kind: 'Named credit'},
       {outlet: 'TechRitual', title: 'PHP to release critical security update on December 17, 2026', url: 'https://www.techritual.com/security/en/news/security-vuln-944803622/', date: '2026-12-17', kind: 'Follow-up'},
       {outlet: 'SecNews', title: 'Critical PHP security update on December 17', url: 'https://www.secnews.gr/en/759941/php-enimerose-asfaleias-dekemvriou/', date: '2026-12-17', kind: 'Named credit'},
-      {outlet: 'IP73', title: 'PHP, un correctif critique attendu ce 17 décembre à 14 h UTC', url: 'https://ip73.fr/2026/12/17/php-un-correctif-critique-attendu-ce-17-decembre-a-14-h-utc/', date: '2026-12-17', kind: 'Follow-up'},
+      {outlet: 'IP73', title: 'PHP, un correctif critique attendu ce 17 décembre à 14 h UTC', url: 'https://ip73.fr/2026/12/17/php-un-correctif-critique-attendu-ce-17-decembre-a-14-h-utc/', date: '2026-12-17', kind: 'Named credit'},
       {outlet: 'Atlabyte', title: 'PHP to release critical updates for all supported versions', url: 'https://atlabyte.com/en/news/php-to-release-critical-security-updates-for-all-supported-versions-on-december-17', date: '2026-12-17', kind: 'Follow-up'},
       {outlet: 'Sec-News.ai', title: 'PHP patches 15 security flaws, including five RCEs', url: 'https://www.sec-news.ai/news/php-patches-15-security-flaws-including-five-rces', date: '2026-12-18', kind: 'Roundup'},
       {outlet: 'The Hacker News', title: 'PHP Fixes 7 Critical Flaws, Including Bugs That Could Allow Remote Code Execution', url: 'https://thehackernews.com/2026/11/php-fixes-7-critical-flaws-including.html', date: '2026-11-19'},
@@ -302,8 +426,10 @@ export const findings = [
       {outlet: 'Cyber Security News', title: 'PHP warns of critical security flaws affecting all supported versions', url: 'https://cybersecuritynews.com/php-8-released/', date: '2026-11-19'},
       {outlet: 'Check Point', title: 'New PHP vulnerabilities and how Check Point customers are protected', url: 'https://blog.checkpoint.com/security/new-php-vulnerabilities-what-organizations-need-to-know-and-how-check-point-customers-are-protected/', date: '2026-11-19'},
       {outlet: 'Check Point Research', title: 'Weekly threat intelligence report', url: 'https://research.checkpoint.com/2026/23rd-november-threat-intelligence-report/', date: '2026-11-23', kind: 'Roundup'},
-      {outlet: 'University of Toronto', title: 'Critical PHP security release covering session, engine and PHP-FPM flaws', url: 'https://security.utoronto.ca/advisories/security-advisory-critical-php-security-release-session-engine-and-php-fpm-flaws/', date: '2026-11-19', kind: 'Security notice'},
-      {outlet: 'NCSC Ireland', title: 'Multiple critical vulnerabilities in PHP', url: 'https://www.ncsc.gov.ie/pdfs/2611200238_Multiple_Critical_Vulnerabilities_PHP.pdf', date: '2026-11-20', kind: 'Advisory PDF'},
+      {outlet: 'University of Toronto', title: 'Critical PHP security release covering session, engine and PHP-FPM flaws', url: sourceFor('Canada'), date: '2026-11-19', kind: 'Security notice'},
+      {outlet: 'NHS England', title: 'PHP releases updates for multiple vulnerabilities', url: sourceFor('England'), date: '2026-11-19', kind: 'Cyber alert'},
+      {outlet: 'Patchstack', title: 'What the PHP security release means for WordPress sites', url: 'https://patchstack.com/articles/php-november-2026-security-release-wordpress/', date: '2026-11-19', kind: 'Analysis'},
+      {outlet: 'NCSC Ireland', title: 'Multiple critical vulnerabilities in PHP', url: sourceFor('Ireland'), date: '2026-11-20', kind: 'Advisory PDF'},
       {outlet: 'BleepingComputer', title: 'PHP security updates fix 18 flaws, including critical RCE bugs', url: 'https://bleepingcomputer.com/news/security/php-security-updates-fix-18-flaws-including-critical-rce-bugs', date: '2026-11-19'},
       {outlet: 'SecurityOnline', title: 'PHP Nov 2026 Update Fixes 12 Flaws, Incl. RCE CVE-2026-129289', url: 'https://securityonline.info/php-8-5-13-fixes-12-vulnerabilities/', date: '2026-11-19'},
       {outlet: 'Upwind', title: 'PHP Critical Vulnerabilities: Affected Versions and Mitigations', url: 'https://www.upwind.io/blog/php-critical-vulnerabilities-affected-versions-and-mitigations', date: '2026-11-19'},
@@ -380,7 +506,7 @@ export const findings = [
       {outlet: 'Cybersecurity Insiders', title: 'MCP Python SDK Flaw Exposed OAuth Credentials to Account Takeover', url: 'https://www.cybersecurity-insiders.com/mcp-python-sdk-flaw-exposed-oauth-credentials-to-account-takeover/', date: '2026-10-08'},
     ],
     evidence: [
-      {kind: 'Database', label: 'Snyk vulnerability record', url: 'https://security.snyk.io/vuln/SNYK-PYTHON-MCP-22733193'},
+      {kind: 'Credit', label: 'Snyk names me as a MCP Python SDK co-reporter', url: 'https://security.snyk.io/vuln/SNYK-PYTHON-MCP-22733193'},
       {kind: 'Advisory', label: 'GitHub Security Advisory GHSA-qx49-fqc8-xw99', url: 'https://github.com/modelcontextprotocol/python-sdk/security/advisories/GHSA-qx49-fqc8-xw99'},
       {kind: 'Patch', label: 'Validate the authorization server issuer on every discovery path', url: 'https://github.com/modelcontextprotocol/python-sdk/pull/3398'},
       {kind: 'CVE record', label: 'CVE-2026-115563', url: cve('CVE-2026-115563')},
@@ -700,7 +826,7 @@ export const findings = [
       {date: '2026-06-29', event: 'vLLM 0.24.0 released with the fix in its notes', url: 'https://github.com/vllm-project/vllm/releases/tag/v0.24.0'},
     ],
     evidence: [
-      {kind: 'Database', label: 'Snyk vulnerability record', url: 'https://security.snyk.io/vuln/SNYK-PYTHON-VLLM-17372775'},
+      {kind: 'Credit', label: 'Snyk names me as a vLLM researcher', url: 'https://security.snyk.io/vuln/SNYK-PYTHON-VLLM-17372775'},
       {kind: 'Advisory', label: 'GitHub Security Advisory GHSA-5jv2-g5wq-cmr4', url: 'https://github.com/vllm-project/vllm/security/advisories/GHSA-5jv2-g5wq-cmr4'},
       {kind: 'Patch', label: 'Fix info disclosure via int32 truncation in GGUF dequantize kernels', url: 'https://github.com/vllm-project/vllm/pull/44971'},
       {kind: 'CVE record', label: 'CVE-2026-53923', url: cve('CVE-2026-53923')},

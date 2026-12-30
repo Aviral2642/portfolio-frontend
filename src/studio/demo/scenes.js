@@ -525,7 +525,85 @@ const http2 = {
   },
 };
 
+// These two identity cases trace the patched decision. Each illustration has a
+// single camera stop per step, matching the text version in the case file.
+function identityCheck({intro, acts, local = false}) {
+  return {
+    patchIntro: intro,
+    acts,
+    focus: [18.5, 50, 81.5],
+    Stage: () => <>
+      <svg className="dm-identity" viewBox="0 0 100 50" fill="none" stroke="currentColor" strokeWidth=".16">
+        <g className="id-origin" transform="translate(17 21)">
+          <circle r="9" strokeDasharray=".16 .94" strokeWidth=".5"/>
+          {local ? [-3.2, 0, 3.2].map(y => <path className="id-layer" key={y} transform={`translate(0 ${y})`} d="M0 -3 6 0 0 3 -6 0Z"/>) :
+            <g className="id-person"><circle cy="-2" r="3"/><path d="M-5.5 5 C-5.5 0 5.5 0 5.5 5Z"/></g>}
+        </g>
+        <path className="id-in" pathLength="1" d="M26 21H38"/>
+        <g transform="translate(50 21)">
+          <g className="id-check">
+            <circle r="12" strokeDasharray=".12 .86" strokeWidth=".65"/>
+            <circle r="10.5" strokeOpacity=".42"/>
+            <circle className="id-orbit" r="10.5" strokeDasharray="9 24" strokeWidth=".46"/>
+            {Array.from({length: 16}, (_, i) =>
+              <ellipse key={i} className="id-iris" rx="9" ry="4.1" transform={`rotate(${i * 11.25})`}/>)}
+            <path className="id-tick" pathLength="1" d="M-2.2 0l1.5 1.5L2.4 -1.6"/>
+          </g>
+        </g>
+        <path className="id-out" pathLength="1" d="M62 21H74"/>
+        <g className="id-result" transform="translate(83 21)">
+          <circle className="id-seal" r="9" pathLength="1"/>
+          <path className="id-shackle" d="M-3 0V-2a3 3 0 0 1 6 0V0"/>
+          <rect x="-4.4" y="-.9" width="8.8" height="6.3" rx=".85" fill="var(--bg-2)"/>
+          <path d="M0 1V3.4" strokeWidth=".8"/>
+        </g>
+      </svg>
+      {acts.map(({label, value}, i) => <div className="id-caption" key={label} style={P(2 + i * 33, 72, 30)}>
+        <div>{label}</div><strong>{value}</strong>
+      </div>)}
+    </>,
+    build(tl, q) {
+      // Leave the three silhouettes visible between acts, even when paused.
+      const light = (selector, at) => tl.fromTo(q(selector), {opacity: .16}, {opacity: 1, duration: .28}, at);
+      light('.id-origin, .id-caption:nth-of-type(1)', 0);
+      if (local) tl.from(q('.id-layer'), {y: 0, duration: .55, ease: 'power3.out'}, .04);
+      else tl.from(q('.id-person'), {scale: .55, transformOrigin: 'center', duration: .55}, .04);
+      draw(tl, q, '.id-in', .46, .52);
+      light('.id-check, .id-caption:nth-of-type(2)', .91);
+      tl.fromTo(q('.id-iris'), {attr: {ry: 8.5}}, {attr: {ry: 4.1}, duration: .5, stagger: .015}, .86);
+      tl.to(q('.id-orbit'), {strokeDashoffset: -66, duration: 1.13, ease: 'power2.inOut'}, .8);
+      draw(tl, q, '.id-tick', 1.37, .24);
+      draw(tl, q, '.id-out', 1.6, .37);
+      light('.id-result, .id-caption:nth-of-type(3)', 1.95);
+      draw(tl, q, '.id-seal', 1.93, .55);
+      tl.from(q('.id-shackle'), {y: -2, duration: .28, ease: 'back.out(1.5)'}, 2.18);
+      tl.fromTo(q('.id-seal'), {attr: {'stroke-width': .24}}, {attr: {'stroke-width': .66}, duration: .18, repeat: 1, yoyo: true}, 2.46);
+    },
+  };
+}
+
+const authentik = identityCheck({
+  intro: 'The updated gateway checks whether the visitor has signed in before it grants access to a protected page.',
+  acts: [
+    {label: 'Visitor', value: 'Signed out', text: 'A visitor opens a page that requires a login.'},
+    {label: 'Policy', value: 'Login required', text: 'The gateway checks the access policy for the page nginx will serve.'},
+    {label: 'Decision', value: 'Page locked', text: 'The page stays private until the visitor signs in.'},
+  ],
+});
+
+const samba = identityCheck({
+  local: true,
+  intro: 'The updated RPC service verifies the caller’s identity with the operating system before granting a SYSTEM session.',
+  acts: [
+    {label: 'Process', value: 'Local user', text: 'A process running under an ordinary local account connects to Samba.'},
+    {label: 'Identity', value: 'Regular account', text: 'The operating system confirms that the process belongs to an unprivileged user.'},
+    {label: 'Decision', value: 'SYSTEM denied', text: 'Samba refuses to grant the process a privileged RPC session.'},
+  ],
+});
+
 export default {
+  'CVE-2026-160086': authentik,
+  'CVE-2026-135115': samba,
   'CVE-2026-33017': langflow,
   'CVE-2026-121991': ssl,
   'CVE-2026-141404': http2,

@@ -1,0 +1,10 @@
+/* Overscan accommodates the full vertical travel of the existing parallax. */
+.campus-art {
+  position: absolute;
+  inset: -7% 0;
+  display: block;
+  width: 100%;
+  height: 114%;
+  background: linear-gradient(140deg, #211046, #c86d59 45%, #362862 62%, #0b0a23);
+  pointer-events: none;
+}

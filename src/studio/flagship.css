@@ -1,0 +1,79 @@
+/* The scroll distance controls the camera. On shorter screens the chapter
+   buttons drive the same content without pinning the page. */
+.flag { --accent: #ffad68; --ink: #fff7ed; position: relative; height: 265svh; color: var(--ink); }
+.flag-stage { position: sticky; top: 0; height: 100svh; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; padding-block: max(84px,10svh) 5svh; background: #08070d; overflow: hidden; }
+.flag-sky { z-index: -2; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; background: radial-gradient(circle at 73% 49%, #0a0810 0 15%, #fff7b1 15.3%, #ff6e28 15.8%, #9f365a 17%, #441d43 23%, #07060b 50%); }
+.flag-stage::before { content: ''; position: absolute; inset: -1px; z-index: -1; background: linear-gradient(to right, #07060be8, #07060bad 38%, #07060b70 48%, transparent 62%), linear-gradient(to bottom, #07060b, transparent 21%, transparent 76%, #07060b); pointer-events: none; }
+.flag-top, .flag-footer { display: flex; justify-content: space-between; align-items: center; }
+.flag-top, .flag-content .st-meta { color: #ebd8d0; }
+.flag-top span { color: var(--accent); margin-inline: .55em; }
+.flag-body { width: 100%; max-width: 100%; padding-block: 1.6rem; }
+.flag-content h2 { font-size: min(12.7vw, 22svh); padding-block: .115em; line-height: 1; margin: .03em 0 .04em -.024em; overflow: hidden; }
+.flag-content h2 > span { display: block; }
+.flag-text { max-width: min(37vw, 43ch); font-size: clamp(1.04rem, 1.45vw, 1.5rem); line-height: 1.45; letter-spacing: -.014em; text-wrap: pretty; }
+.flag-content .st-link { margin-block: .8rem; color: var(--accent); }
+.flag-body .st-btn { margin-top: .5rem; }
+.flag-index { display: flex; gap: clamp(1.4rem, 4vw, 6rem); }
+.flag-index button { color: #c0afc3; position: relative; padding: 1rem 0; font-weight: 600; display: flex; gap: .7rem; align-items: baseline; transition: color .25s; }
+.flag-index button::before, .flag-index button::after { content: ''; position: absolute; width: 100%; height: 2px; left: 0; bottom: 0; background: currentColor; opacity: .22; }
+.flag-index button::after { background: var(--accent); opacity: 1; transform-origin: left; transform: scaleX(0); transition: transform .68s var(--ease); }
+.flag-index button[aria-pressed=true]::after, .flag-index button:hover::after { transform: scaleX(1); }
+.flag-index button[aria-pressed=true], .flag-index button:hover { color: var(--ink); }
+.flag-index .st-meta { color: var(--accent); }
+.flag-footer .st-link { font-size: .86rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .flag-content h2 > span { animation: flag-lift .84s var(--ease) backwards; }
+  .flag-content > :is(p, a) { animation: flag-ink .56s var(--ease) backwards; }
+  @keyframes flag-lift { from { transform: translate3d(0,115%,0) rotate(5deg); } }
+  @keyframes flag-ink { from { opacity: 0; transform: translateY(.85rem); } }
+}
+@media (max-width: 900px) {
+  .flag-text { max-width: 44vw; }
+  .flag-index { gap: 1.7rem; }
+}
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  .flag-stage { padding-block: 74px max(1.6rem,4svh); }
+  .flag-top { font-size: clamp(.56rem,2.4vw,.71rem); letter-spacing: .035em; gap: .5rem; }
+  .flag-top span { margin-inline: .22em; }
+  .flag-sky { background: radial-gradient(circle at 60% 28%, #0a0810 0 12%, #fff7b1 12.3%, #ff6e28 12.8%, #9f365a 14%, #441d43 20%, #07060b 46%); }
+  .flag-stage::before { background: linear-gradient(to bottom, #07060b 0%, transparent 18%, transparent 29%, #07060b72 42%, #07060bec 64%, #07060b); }
+  .flag-body { margin-top: auto; padding-block: 2rem 1.2rem; }
+  .flag-content h2 { font-size: min(20vw, 13.5svh); }
+  .flag-text { font-size: clamp(.94rem,2.1svh,1.1rem); max-width: 42ch; line-height: 1.44; }
+  .flag-body .st-btn { height: 44px; padding-inline: 1.1em; font-size: .83rem; }
+  .flag-content .st-link { margin-block: .35rem; font-size: .86rem; }
+  .flag-footer .st-link { display: none; }
+  .flag-index { width: 100%; justify-content: space-between; gap: .25rem; }
+  .flag-index button { font-size: clamp(.78rem,3.4vw,1rem); gap: .3rem; }
+  .flag-index .st-meta { font-size: .62rem; letter-spacing: .02em; }
+}
+@media (prefers-reduced-motion: reduce), (max-height: 619px), (max-height: 700px) and (max-width: 899px) {
+  .flag { height: auto; }
+  .flag-stage { position: relative; height: auto; min-height: 100svh; }
+  .flag-text { min-height: 6em; }
+}
+@media (max-height: 700px) and (max-width: 740px) {
+  .flag-body { padding-top: 180px; }
+}
+
+@media (max-width: 374px) and (max-height: 630px) {
+  .flag-stage { padding-block: 63px 1rem; }
+  .flag-body { padding-block: 148px .4rem; }
+  .flag-content h2 { font-size: 17vw; }
+  .flag-body .st-btn { margin-top: 0; }
+  .flag-text { line-height: 1.35; min-height: 6.75em; }
+  .flag-content .st-link { margin-block: 0; }
+}
+
+@media (min-width: 900px) and (min-height: 620px) and (max-height: 700px) {
+  .flag-stage { padding-block: 78px 1.25rem; }
+  .flag-body { padding-block: .75rem; }
+  .flag-content h2 { font-size: min(12vw, 20svh); }
+  .flag-text { font-size: 1.05rem; max-width: min(41vw, 45ch); }
+  .flag-content .st-link { margin-block: .45rem; }
+  .flag-body .st-btn { height: 48px; }
+}
+.flag-sky[data-still] { background: center 50% / cover url('/editorial/eclipse-wide.jpg'); background-position-x: 74%; }
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  .flag-sky[data-still] { background: center 28% / cover url('/editorial/eclipse-phone.jpg'); }
+}

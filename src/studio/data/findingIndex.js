@@ -13,6 +13,8 @@ export const families = {
 // Each case has its own colour, hero field and seed; the family supplies the class label.
 const looks = {
   'CVE-2026-33017': {accent: '#ff5630', mode: 5, seed: 2.3},
+  'CVE-2026-160086': {accent: '#5cdeff', mode: 1, seed: 8.9},
+  'CVE-2026-135115': {accent: '#ffba61', mode: 3, seed: 10.5},
   'CVE-2026-121991': {accent: '#42e5cd', mode: 3, seed: 13.7},
   'CVE-2026-141404': {accent: '#ff8668', mode: 4, seed: 7.4},
   'CVE-2026-129289': {accent: '#a98bff', mode: 4, seed: 8.2},
@@ -29,6 +31,8 @@ export const themeOf = finding => ({...families[finding.family], ...looks[findin
 
 export const findingIndex = [
   {"id":"CVE-2026-33017","product":"Langflow","family":"execution","score":9.3,"severity":"Critical","title":"Unauthenticated remote code execution","line":"One request with no login could run Python on the server behind an AI workflow platform.","flags":["CISA KEV","Exploited in the wild"]},
+  {"id":"CVE-2026-160086","product":"authentik","family":"identity","score":9.3,"severity":"Critical","title":"Login bypass in nginx forward auth","line":"A protected application could accept reads and writes from someone who had never signed in.","flags":["Co-reported"]},
+  {"id":"CVE-2026-135115","product":"Samba","family":"identity","score":8.8,"severity":"High","title":"Local privilege escalation in Samba RPC","line":"On a Samba Active Directory domain controller, a local user could gain control of the entire domain.","flags":["Original reporter"]},
   {"id":"CVE-2026-121991","product":"Apache HTTP Server","family":"memory","score":7.4,"severity":"High","title":"Use-after-free in mod_ssl client certificate checks","line":"Apache could accept an unverified client certificate or crash a child process after an HTTP request ended.","flags":["Co-reported"]},
   {"id":"CVE-2026-141404","product":"Apache HTTP Server","family":"availability","score":7.5,"severity":"High","title":"Denial of service in mod_http2 stream handling","line":"An assertion in mod_http2 could abort a child process and disconnect other clients it served.","flags":["Sole reporter"]},
   {"id":"CVE-2026-129289","product":"PHP","family":"protocol","score":9.2,"severity":"Critical","title":"PHP-FPM request smuggling through an unread request body","line":"Bytes an application never read were taken by PHP-FPM as the next request, one the web server never sent.","flags":["Co-reported"]},

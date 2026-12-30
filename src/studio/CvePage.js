@@ -4,9 +4,12 @@ import {gsap, ScrollTrigger, reducedMotion, scrollTo, usePageMotion} from './mot
 import {Arrow, Ext, Go} from './Shell';
 import Surface from './Surface';
 import Glyph from './Glyph';
+import EngineeringLab from './EngineeringLab';
+import {reviews} from './data/reviews';
 import Demo from './demo/Demo';
+import scenes from './demo/scenes';
 import {findings, findingById, themeOf} from './data/findings';
-import {caseDescription, caseTitle, caseUrl} from './data/caseMeta';
+import {SITE, caseDescription, caseTitle, caseUrl} from './data/caseMeta';
 import './cve.css';
 
 const fmt = date => {
@@ -43,11 +46,13 @@ function Dial({score, severity}) {
 
 // The written version of the demonstration: always in the document for
 // assistive technology, and the visible version on phones and with reduced motion.
-function Steps({steps}) {
+function Steps({steps, patched}) {
   const crossing = Math.max(1, steps.findIndex(s => s.side === 'inside'));
+  const side = {inside: 'Trusted side', exit: 'Leaves the boundary', outside: 'Untrusted side'};
   return <ol className="cv-steps st-pad">
-    {steps.map((s, i) => <li key={i} className={i === crossing ? 'is-crossing' : ''}>
-      <span className="st-meta">{String(i + 1).padStart(2, '0')} · {s.side === 'inside' ? 'Trusted side' : s.side === 'exit' ? 'Leaves the boundary' : 'Untrusted side'}</span><strong>{s.actor}</strong><p>{s.action}</p>
+    {steps.map((s, i) => <li key={i} className={!patched && i === crossing ? 'is-crossing' : ''}>
+      <span className="st-meta">{String(i + 1).padStart(2, '0')} · {patched ? 'After the patch' : side[s.side]}</span>
+      <strong>{s.actor}</strong><p>{s.action}</p>
     </li>)}
   </ol>;
 }
@@ -93,6 +98,7 @@ function View({finding, index}) {
   const {ready} = useOutletContext();
   const theme = themeOf(finding);
   const f = finding;
+  const patchIntro = scenes[f.id]?.patchIntro;
   usePageMotion(root, [ready], ready);
 
   useLayoutEffect(() => {
@@ -120,15 +126,19 @@ function View({finding, index}) {
     const set = (selector, value) => document.querySelector(selector)?.setAttribute('content', value);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
     set('meta[name="description"]', description);
+    const image = `${SITE}/og/${f.id}.jpg`;
+    set('meta[property="og:image"]', image); set('meta[name="twitter:image"]', image);
+    set('meta[property="og:image:alt"]', `${f.id} · ${f.product}. ${f.title}`);
+    set('meta[property="og:type"]', 'article');
     set('meta[property="og:title"]', title); set('meta[property="og:description"]', description); set('meta[property="og:url"]', url);
     set('meta[name="twitter:title"]', title); set('meta[name="twitter:description"]', description);
   }, [f]);
 
   const sections = useMemo(() => [
-    ['top', 'Case'], f.summary && ['why', 'Summary'], f.path?.length > 1 && ['tech', 'Demonstration'],
+    ['top', 'Case'], reviews[f.id] && ['lab', 'Patch review'], f.summary && ['why', 'Summary'], f.path?.length > 1 && ['tech', patchIntro ? 'The fix' : 'Demonstration'],
     f.timeline?.length && ['timeline', 'Timeline'], f.press?.length && ['press', 'Coverage'],
     f.evidence?.length && ['evidence', 'Evidence'], f.pattern && ['pattern', 'Pattern'],
-  ].filter(Boolean), [f]);
+  ].filter(Boolean), [f, patchIntro]);
   const facts = [
     ['Affected', f.affected], ['Fixed in', f.fixed], ['Weakness', f.cwe], ['Entry point', f.entry], ['Credit', f.credit],
   ].filter(([, v]) => v);
@@ -158,11 +168,18 @@ function View({finding, index}) {
         </div>
       </div>
       {f.badges?.length > 0 && <ul className="cv-badges st-pad" data-fade=".85">
+        <li data-fade-item><a className="st-tag is-hot" href="#cv-lab" onClick={event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          scrollTo('#cv-lab', {offset: 0});
+        }}>Patch review <Arrow down/></a></li>
         {f.badges.map(b => <li key={b.label} data-fade-item>{b.url
           ? <a className={`st-tag${b.hot ? ' is-hot' : ''}`} href={b.url} target="_blank" rel="noopener noreferrer"><i/>{b.label}</a>
           : <span className={`st-tag${b.hot ? ' is-hot' : ''}`}><i/>{b.label}</span>}</li>)}
       </ul>}
     </section>
+
+    <EngineeringLab finding={f}/>
 
     {f.summary && <section className="cv-why st-section st-pad" id="cv-why" aria-labelledby="cv-why-title">
       <p className="st-meta" data-index="01" data-fade>In plain terms</p>
@@ -176,11 +193,11 @@ function View({finding, index}) {
 
     {f.path?.length > 1 && <section className="cv-tech" id="cv-tech" aria-labelledby="cv-tech-title">
       <div className="st-head st-pad">
-        <div><p className="st-meta" data-index="02" data-fade>Technical breakdown</p><h2 id="cv-tech-title" className="st-display" data-rise>Watch it<br/><em>happen.</em></h2></div>
-        <p className="st-head-side" data-fade>A simplified reconstruction of the mechanism the advisory describes. It plays on its own; pick a step to jump to it.</p>
+        <div><p className="st-meta" data-index="02" data-fade>Technical breakdown</p><h2 id="cv-tech-title" className="st-display" data-rise>{patchIntro ? <>How the<br/><em>fix works.</em></> : <>Watch it<br/><em>happen.</em></>}</h2></div>
+        <p className="st-head-side" data-fade>{patchIntro || 'A simplified reconstruction of the mechanism the advisory describes. Select a step to jump to it.'}</p>
       </div>
       <Demo finding={f} accent={theme.accent}/>
-      <Steps steps={f.path}/>
+      <Steps steps={f.path} patched={Boolean(patchIntro)}/>
       <div className="cv-cards st-pad">
         {[['Root cause', f.rootCause, 'cause'], ['Boundary that failed', f.boundary, 'boundary'], ['The fix', f.fix, 'fix']].filter(([, text]) => text).map(([label, text, kind]) => <article key={label} className={`cv-card cv-card-${kind}`} data-fade>
           <svg viewBox="0 0 200 60" aria-hidden="true">

@@ -1,0 +1,171 @@
+/* The map uses a single WebGL layer over real links. The same hit targets
+   retain their family marks when WebGL is unavailable. */
+.constellation {
+  margin: 0 var(--gutter) clamp(3rem, 7vw, 8rem);
+  border-block: 1px solid var(--line-2);
+  --tint: color-mix(in srgb, var(--star) 18%, transparent);
+}
+.star-controls, .star-key {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(.65rem, 2vw, 3rem);
+  padding-block: .8rem;
+  color: var(--ink-2);
+  font: 500 .74rem/1.5 var(--f-mono);
+}
+.star-controls label { flex: 1; min-width: 0; }
+.star-controls label span { display: flex; gap: .6em; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; }
+.star-controls select, .star-time input {
+  display: block;
+  width: 100%;
+  height: 40px;
+  background: transparent;
+  color: var(--ink);
+  color-scheme: dark;
+  cursor: pointer;
+  border: none;
+  font: 600 clamp(.86rem, 1.08vw, 1.1rem) var(--f-body);
+  text-overflow: ellipsis;
+  accent-color: var(--star);
+}
+.star-controls select { padding-right: 1rem; }
+.star-controls option { background: var(--bg-2); }
+.star-controls label.star-time { flex: 1.4; }
+.star-time b { color: var(--ink); }
+.star-key strong { color: var(--ink); }
+.star-stage:not(.is-sculpted) + .star-key button { visibility: hidden; }
+.star-key button, .star-controls button, .star-empty button { min-height: 42px; color: var(--ink); text-decoration: underline; text-underline-offset: .35em; }
+.star-key button:hover, .star-controls button:hover { color: var(--star); }
+
+.star-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  border-block: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at 6% 0%, #2b145827, transparent 65%),
+    radial-gradient(ellipse at 46% 90%, #24154740, transparent 54%),
+    #08070e;
+}
+.star-stage canvas { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.star-field { overflow: clip; position: relative; container-type: inline-size; width: 100%; aspect-ratio: 1000 / 720; align-self: center; }
+.star-field::before, .star-field::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 69% 68%, black 34%, transparent 100%);
+}
+.star-field::before {
+  background:
+    radial-gradient(.75px circle at 17% 21%, #fcf4ff99 33%, transparent) 0 0/87px 73px,
+    radial-gradient(.9px circle at 89% 63%, #d3ccffad 44%, transparent) 0 0/203px 177px,
+    radial-gradient(.6px circle at 48% 81%, #ede7ff75 46%, transparent) 0 0/43px 49px,
+    radial-gradient(1.4px circle at 18% 72%, #e8dcff85 10%, transparent) 0 0/183px 121px;
+}
+.star-field::after { background: repeating-radial-gradient(ellipse 72% 77% at 37% 20%, transparent 0 16.8%, #ddd7ff0a 16.9%, transparent 17.1%); }
+.star-traces { position: absolute; width: 100%; height: 100%; pointer-events: none; }
+.star-traces line { stroke: #9681b8; opacity: .42; stroke-width: 1; vector-effect: non-scaling-stroke; transition: opacity .4s, stroke .5s; }
+.star-traces line.dim { opacity: .09; }
+.star-traces line.lit { opacity: .78; stroke: var(--star); }
+.star-node {
+  position: absolute;
+  display: block;
+  transform: translate(-50%, -50%);
+  width: 11%;
+  min-width: 44px;
+  z-index: 1;
+  font: 500 clamp(.64rem, 1.55cqw, .9rem)/1.15 var(--f-mono);
+  text-align: center;
+}
+.star-node::before, .star-node::after {
+  content: ''; position: absolute; border-radius: 100%; pointer-events: none;
+  transition: opacity .6s, transform .6s var(--ease);
+}
+.star-node::before {
+  inset: -65%;
+  background: radial-gradient(closest-side, var(--star) 10%, transparent);
+  opacity: .17;
+}
+.star-node::after { inset: -4%; border: 1px dashed var(--star); opacity: 0; transform: scale(.75); }
+.star-node.chosen::before { opacity: .46; transform: scale(1.18); }
+.star-node.chosen::after { transform: scale(1); opacity: .75; }
+.star-node.filtered { visibility: hidden; pointer-events: none; }
+.star-object { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; }
+.star-object .st-glyph { width: 78%; color: var(--star); stroke: currentColor; stroke-width: 2.5; --accent: var(--star); }
+.is-sculpted .star-object .st-glyph { visibility: hidden; }
+.star-name { position: absolute; top: 109%; left: 50%; transform: translateX(-50%); width: max-content; text-shadow: 0 1px 4px #070611, 0 0 4px #070611; }
+.star-node.chosen .star-name { color: var(--star); }
+.star-node:focus-visible { outline-offset: 6px; }
+.star-empty { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; background: #0a071099; z-index: 1; }
+.star-focus {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1rem, 2vw, 2.2rem);
+  padding: clamp(1.4rem, 3vw, 4rem);
+  border-left: 1px solid var(--line);
+  background: radial-gradient(ellipse 65% 44% at 55% 28%, var(--tint), transparent);
+}
+.star-scope {
+  position: relative;
+  align-self: center;
+  width: clamp(8rem, 15vw, 18rem);
+}
+.star-scope::before, .star-scope::after {
+  content: '';
+  position: absolute;
+  inset: -7%;
+  border: 1px solid var(--line);
+  border-radius: 100%;
+}
+.star-scope::after { inset: -2%; border: 2px dotted var(--tint); }
+.star-info { min-height: 14rem; }
+.star-info p { display: flex; flex-wrap: wrap; gap: .1rem 1rem; font: 500 clamp(.64rem, .84vw, .85rem)/1.7 var(--f-mono); }
+.star-info p span { color: var(--star); }
+.star-info h3 { margin: .8rem 0; font: 400 clamp(2.1rem, 3.9vw, 5rem)/1.09 var(--f-display); text-transform: uppercase; }
+.star-info > div { font-size: clamp(.94rem, 1.15vw, 1.25rem); line-height: 1.38; color: #cdc8d9; text-wrap: balance; }
+.star-open { display: inline-flex; align-items: center; gap: .6em; min-height: 44px; margin-top: 1.1rem; font-weight: 700; color: var(--star); }
+.star-open:hover svg { transform: translate(.12em, -.12em); }
+.star-pages { display: flex; position: absolute; bottom: clamp(1.4rem, 3vw, 4rem); right: 1rem; }
+.star-pages button { width: 44px; height: 44px; font: 500 1.35rem var(--f-mono); }
+.star-pages button:hover { color: var(--star); }
+.star-pages button:disabled { opacity: .35; cursor: default; }
+@media (min-width: 901px) {
+  .star-open { position: absolute; left: clamp(1.4rem, 3vw, 4rem); bottom: clamp(1.4rem, 3vw, 4rem); }
+  .star-info { min-height: clamp(15rem, 18vw, 22rem); padding-bottom: 3.4rem; }
+}
+@media (max-width: 900px) {
+  .star-stage { grid-template-columns: minmax(0, 1fr); }
+  .star-focus { display: grid; grid-template-columns: 25% 1fr; min-height: 16rem; gap: 6%; border-left: 0; border-top: 1px solid var(--line); background: radial-gradient(ellipse 26% 80% at 12% 50%, var(--tint), transparent); }
+  .star-info { min-height: auto; }
+  .star-scope { width: 100%; }
+  .star-pages { bottom: 1rem; }
+  .star-controls select { padding-right: 0; }
+}
+@media (max-width: 740px) {
+  .star-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .star-controls label.star-time { grid-column: 1/3; }
+  .star-controls label span { font-size: .59rem; letter-spacing: .02em; }
+  .star-key { display: grid; grid-template-columns: 1fr auto; gap: .25rem; }
+  .star-key span { grid-column: 1/-1; grid-row: 2; }
+}
+@media (max-width: 600px) {
+  .star-field { aspect-ratio: 4/5; }
+  .star-node { width: 14.5%; font-size: clamp(.61rem, 2.9cqw, .8rem); }
+  .star-focus { grid-template-columns: 28% minmax(0,1fr); padding: 1.4rem .5rem; min-height: 15.5rem; }
+  .star-scope { align-self: start; margin-top: 1.35rem; }
+  .star-pages { left: .3rem; right: auto; bottom: 1.25rem; }
+  .star-info h3 { font-size: clamp(1.65rem, 7vw, 2.35rem); }
+  .star-open { margin-top: .65rem; }
+}
+@media (max-width: 400px) {
+  .star-controls { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .star-controls label.star-time { grid-column: auto; }
+  .star-controls button { grid-column: 1/-1; }
+  .star-pages { left: 0; }
+  .star-controls label.star-time span { gap: .3rem; }
+}

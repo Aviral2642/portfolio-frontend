@@ -1,3 +1,30 @@
+# Beneath the surface · December 29, 2026
+
+The current website preview is at http://127.0.0.1:4174/ and the local GitHub
+profile approximation is at http://127.0.0.1:4175/. Earlier notes below refer
+to previous builds.
+
+- Lint, build, 39 Vitest checks and three Node tests passed. Static HTML includes
+  all 14 case pages, the press sources, the talk chapters and the archive.
+- Chrome covered menu focus, opt-in sound, the glass reveal, incident timing,
+  press swipes, coverage search, the stage pass, standards and project navigation.
+  Browser checks include 1440, 390 and 320 px layouts and reduced motion.
+- Each case has three patch scenarios. The production preview passed 84 selections
+  across desktop and mobile widths. These checks exercise the interface only.
+- The two-second Chrome wheel test at 1440 × 820 and 2× pixel density recorded
+  zero redraws of the cached year rings during scroll. A sequence of 15 wheel
+  events at 136 px each moved 2040 px, with no drift between the 300 ms and
+  1500 ms checks. This is a local sample. Physical device performance will vary.
+- A vertical swipe starting on the year slider leaves its value unchanged.
+  A horizontal drag changes the year without scrolling. Native vertical swipes
+  also pass over the rings, globe and gallery posters.
+- Both local résumé downloads match the supplied PDF byte for byte. The profile
+  preview passed at 1220 and 390 px, with all 14 CVEs and no broken images.
+- Local review scripts, screenshots and logs are under the ignored directories
+  `output/playwright/beneath`, `output/playwright/dec29` and `output/playwright/art`.
+  Browser checks used Chrome with phone emulation. No physical phone or Safari
+  check is claimed. Some third-party sites restrict automated access.
+
 # Content freshness update — November 8, 2026
 
 - 22 frontend tests and 3 research-sync regression tests pass. Lint and production build pass.
@@ -342,5 +369,39 @@ API references: https://developer.mozilla.org/en-US/docs/Web/API/Document/startV
 and https://react.dev/reference/react-dom/flushSync . The animation skill guided
 the spatial-consistency transition and interruptibility. The imagegen skill supplied
 exploits-ai-layers.webp; its complete generation prompt and attribution are recorded
-in public/editorial/credits.txt. Added image payload: approximately 122 KB; no added
+in the archive notes below. Added image payload: approximately 122 KB; no added
 runtime dependencies. Safari and GPU frame pacing remain unverified in this pass.
+
+
+## Archive artwork production notes
+
+Exploits archive artwork: exploits-silicon.webp, generated for this project with
+the built-in OpenAI image generation tool on 2026-09-12. Original prompt: macro
+exposed semiconductor die on a matte black circuit board, precision-etched silver
+circuits, cut silicon layers and brushed metal; restrained violet grazing light,
+dark negative space for typography; no writing, logos, people, or interface.
+This is symbolic editorial artwork, not a photograph of the research or a
+technical diagram. Optimized to a single 1536x1024 WebP (approximately 232 KB).
+
+AI-infrastructure category artwork: exploits-ai-layers.webp. Built-in OpenAI
+image generation, 2026-09-12; optimized to 1536x1024 WebP, approximately 122 KB.
+Kernel category reuses exploits-silicon.webp. Both are explicitly editorial art,
+not product photography, software screenshots, or technical diagrams.
+Final generation prompt:
+Use case: stylized-concept. Asset type: wide editorial category artwork for an
+AI-infrastructure security research archive. Create a premium photorealistic studio
+macro render of multiple stacked smoked-glass computation planes mounted in a
+precision-machined dark metal server substrate. Thin violet and selective magenta
+fiber-optic channels physically connect the planes through the dark metal
+structure. Side-on three-quarter view, layers progress diagonally from lower
+middle foreground toward upper right background. Show material depth, fine etched
+traces, reflective silver edges, sophisticated black glass, orderly engineered
+relationships. Strong silhouette with a few larger planes, not a cloud of random
+objects. Near-black background biased violet. Left 40 percent calm dark negative
+space for readable HTML typography. Composition landscape 1536x1024, usable as an
+ultrawide horizontal crop. Restrained violet illumination, no bloom haze, no
+planets, no city, no hooded person, no shield, no padlock, no numbers, no words, no
+interface, no logos. This is clearly symbolic editorial artwork for AI execution
+layers, not a real product or factual technical diagram. Different from a single
+microchip: multiple interconnected long translucent blades and optical pathways
+are the subject.

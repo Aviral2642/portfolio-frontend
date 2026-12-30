@@ -1,0 +1,82 @@
+/* The plates share one perspective origin and rotate in continuous project space. */
+.gallery { --print: clamp(15rem, min(26vw, 41svh), 29rem); padding-block: clamp(4.5rem, 8vw, 9rem); overflow: clip; isolation: isolate; }
+.gallery-heading, .gallery-ctrl, .gallery-strip, .gallery-index { display: flex; align-items: center; }
+.gallery-heading, .gallery-strip { justify-content: space-between; gap: 1.5rem; }
+.gallery-heading h2 { font-size: var(--t-title); }
+.gallery-ctrl { gap: 1.25rem; }
+.gallery-ctrl button { display: grid; place-items: center; width: 3.35rem; height: 3.35rem; border: 1px solid var(--line-2); border-radius: 50%; font-size: 1.5rem; transition: color var(--d-micro), background var(--d-micro); }
+.gallery-ctrl button:hover { color: var(--accent-ink); background-color: var(--accent); }
+.gallery-ctrl button:first-child svg { transform: rotate(-135deg); }
+.gallery-ctrl button:last-child svg { transform: rotate(45deg); }
+.gallery-ctrl .st-meta { color: var(--ink-2); white-space: nowrap; }
+.gallery-room { position: relative; perspective: calc(var(--print) * 4.8); perspective-origin: 50% 62%; margin-block: clamp(1rem, 2vw, 2.5rem); }
+.gallery-room::before { content: ""; position: absolute; inset: -4% 0; pointer-events: none; background: radial-gradient(ellipse 52% 48% at 50% 44%, #3022487a, transparent); }
+.gallery-wall { position: relative; height: calc(var(--print) * 1.68); width: 100%; transform-style: preserve-3d; transform: rotateX(var(--pitch, 0deg)) rotateY(var(--lean, 0deg)); touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; cursor: grab; transition: transform .45s var(--ease); }
+.gallery-wall:active { cursor: grabbing; }
+.gallery-sheet { display: block; position: absolute; width: var(--print); aspect-ratio: 64 / 85; top: 50%; left: 50%; translate: -50% -50%; backface-visibility: hidden; box-shadow: 0 2.5rem 3rem -2rem #000a; cursor: inherit; }
+.gallery-sheet[tabindex="0"] { cursor: pointer; }
+.gallery-ink { position: absolute; inset: 0; container-type: inline-size; pointer-events: none; overflow: hidden; }
+.gallery-ink canvas { position: absolute; width: 100%; height: 100%; inset: 0; }
+.gallery-register { position: absolute; top: 4.5cqw; left: 5cqw; right: 5cqw; display: flex; justify-content: space-between; font: 600 3cqw/1 var(--f-mono); text-transform: uppercase; letter-spacing: .045em; }
+.gallery-ink p { position: absolute; bottom: 5cqw; left: 4.6cqw; font-size: 16cqw; line-height: .95; }
+.gallery-ink p span { display: block; }
+.gallery-sheet:nth-child(5) p, .gallery-sheet:nth-child(6) p { font-size: 13.7cqw; }
+.gallery-sheet:nth-child(5) p span:last-child { font-size: 10.5cqw; }
+.gallery-sheet:nth-child(6) p span:last-child { font-size: 9.15cqw; }
+.gallery-sheet:nth-child(2) p, .gallery-sheet:nth-child(4) p { text-align: right; right: 4.6cqw; }
+.gallery-strip { border-top: 1px solid var(--line-2); padding-top: 1.5rem; align-items: flex-start; }
+.gallery-index button { font: 500 .78rem/1 var(--f-mono); color: var(--ink-3); padding: 0 .8rem; height: 2.9rem; transition: color .2s; position: relative; }
+.gallery-index button::after { content: ''; position: absolute; inset: auto .65rem .4rem; height: 1px; background: var(--accent); transform: scaleX(0); transition: transform .42s var(--ease); }
+.gallery-index button[aria-pressed="true"]::after { transform: scaleX(1); }
+.gallery-index button:hover, .gallery-index button[aria-pressed="true"] { color: var(--ink); }
+.gallery-copy { width: min(46vw,36rem); min-height: 6rem; }
+.gallery-copy h3 { font-weight: 600; line-height: 1.18; font-size: clamp(1.35rem, 2vw, 2rem); }
+.gallery-copy p { color: var(--ink-2); margin-top: .5em; line-height: 1.45; }
+.gallery-strip .st-link { white-space: nowrap; }
+@media (max-width: 900px) {
+  .gallery { --print: clamp(14rem,min(57vw,42svh),22rem); }
+  .gallery-strip { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 1rem; }
+  .gallery-copy { grid-row: 1; grid-column: 1 / -1; min-height: 6rem; width: 100%; }
+  .gallery-index button { padding-inline: .55rem; }
+}
+@media (max-width: 600px) {
+  .gallery { --print: min(64vw, 41svh); }
+  .gallery-heading { gap: .5rem; }
+  .gallery-heading h2 { font-size: 8.6vw; }
+  .gallery-ctrl { gap: .5rem; }
+  .gallery-ctrl button { width: 2.75rem; height: 2.75rem; font-size: 1.22rem; }
+  .gallery-ctrl .st-meta { display: none; }
+  .gallery-index { margin-left: -.35rem; }
+  .gallery-index button { font-size: .69rem; padding: 0; width: 7.7vw; }
+  .gallery-index button::after { inset-inline: .25rem; }
+  .gallery-strip { align-items: center; gap: .5rem; padding-top: 1rem; }
+  .gallery-strip .st-link { font-size: .8rem; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .gallery-room {
+      animation: gallery-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 72%;
+    }
+    @keyframes gallery-arrive {
+      from { perspective: calc(var(--print) * 1.6); scale: .82; rotate: -4deg; }
+      to { perspective: calc(var(--print) * 4.8); scale: 1; rotate: 0deg; }
+    }
+  }
+}
+.gallery-scrub { display:flex; align-items:center; gap:clamp(.8rem,2vw,2.5rem); margin:-1rem 0 1rem; min-height:48px }
+.gallery-scrub .st-meta { color:var(--ink-2); font-size:clamp(.6rem,1vw,.74rem) }
+.gallery-scrub input { flex:1; min-width:0; appearance:none; background:linear-gradient(90deg,var(--accent) var(--offset),var(--line-2) var(--offset)) center / 100% 2px no-repeat; height:44px; touch-action:pan-y pinch-zoom; cursor:ew-resize }
+.gallery-scrub input::-webkit-slider-thumb { appearance:none; width:38px; height:6px; border-radius:6px; background:var(--ink); box-shadow:0 0 12px #b578ffb0; transition:transform .35s var(--ease) }
+.gallery-scrub input::-moz-range-thumb { width:38px; height:6px; border:0; border-radius:6px; background:var(--ink) }
+.gallery-scrub:hover input::-webkit-slider-thumb { transform:scaleY(1.65) }
+@media (pointer:coarse),(max-width:600px) { .gallery-mouse { display:none } }
+@media(min-width:901px) {
+ .gallery { --print:clamp(13rem,min(26vw,34svh),29rem); padding-top:5svh }
+ .gallery-heading h2 { font-size:clamp(3rem,min(6.4vw,8.6svh),7rem) }
+ .gallery-room { margin-block:1.8svh 0 }
+ .gallery-wall { height:calc(var(--print) * 1.59) }
+ .gallery-scrub { margin:0 0 .8rem }
+ .gallery-strip { padding-top:1.15rem }
+}

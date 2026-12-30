@@ -1,37 +1,39 @@
 import {useEffect} from 'react';
 import {gsap} from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export const EASE = 'expo.out';
 export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// One smooth-scroll instance for the studio pages, driven by GSAP's ticker so
-// ScrollTrigger and Lenis share a clock.
-let lenis = null;
-let tick = null;
-export const getLenis = () => lenis;
-
-export function startScroll() {
-  if (lenis || reducedMotion()) return () => {};
-  lenis = new Lenis({lerp: .11, wheelMultiplier: 1, smoothWheel: true, anchors: false});
-  lenis.on('scroll', ScrollTrigger.update);
-  tick = time => lenis.raf(time * 1000);
-  gsap.ticker.add(tick);
-  gsap.ticker.lagSmoothing(0);
-  return () => {
-    gsap.ticker.remove(tick);
-    lenis.destroy();
-    lenis = null;
-  };
+// Leave wheel, trackpad and touch entirely native. Only an explicit link
+// starts a tween, and the first user input immediately takes control back.
+let jump;
+export function stopJump() {
+  jump?.kill();
+  jump = undefined;
 }
-
-export function scrollTo(target, options = {}) {
-  if (lenis) lenis.scrollTo(target, {offset: -72, duration: 1.4, ...options});
-  else if (typeof target === 'number') window.scrollTo(0, target);
-  else (typeof target === 'string' ? document.querySelector(target) : target)?.scrollIntoView();
+export function scrollTo(target, {offset = -72, immediate = false, duration = .9} = {}) {
+  const node = typeof target === 'string' ? document.getElementById(target.slice(1)) : target;
+  if (node == null) return;
+  stopJump();
+  const state = {y: window.scrollY};
+  const dest = typeof node === 'number' ? node : state.y + node.getBoundingClientRect().top + offset;
+  const y = Math.max(0, Math.min(dest, document.documentElement.scrollHeight - innerHeight));
+  if (immediate || reducedMotion() || Math.abs(state.y - y) < 2) {
+    window.scrollTo(0,y);
+    return;
+  }
+  const inputs = ['wheel','pointerdown','touchstart','keydown'];
+  const clear = () => {
+    inputs.forEach(type => window.removeEventListener(type, stopJump));
+    jump = undefined;
+  };
+  inputs.forEach(type => window.addEventListener(type, stopJump, {passive:true}));
+  jump = gsap.to(state, {y, duration, ease:'power3.inOut',
+    onUpdate: () => window.scrollTo(0,state.y), onInterrupt:clear, onComplete:clear,
+  });
 }
 
 // Wrap each word in a mask so lines can rise into place. Idempotent.

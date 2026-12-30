@@ -4,10 +4,10 @@ export const experience = [
     company: 'Amazon',
     position: 'Security Engineer',
     location: 'Sunnyvale, CA',
-    startDate: '2025-08-01',
+    startDate: '2025-06-01',
     endDate: null,
     current: true,
-    description: 'Red Team Automation, Application Security, Secure Coding',
+    description: 'Ads Product Security, AI security and threat modeling',
     responsibilities: [
       'Developing automated red team tools for internal security assessments',
       'Implementing secure coding practices across multiple development teams',

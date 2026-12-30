@@ -2,18 +2,22 @@
 
 Local preview: **http://127.0.0.1:4174/**
 
-## Studio redesign (branch `redesign/studio`, November 2026, local only)
+## Studio portfolio
 
-The homepage and the per-finding case pages live in `src/studio/`:
+The homepage and all 14 case pages live in `src/studio/`. The studio has its own renderer and styles.
 
-- `Shell.js`: navigation, custom cursor, loader, page curtain, smooth scroll (Lenis driven by the GSAP ticker).
-- `Surface.js`: the WebGL2 hero. A liquid sheet over a circuit layer; the pointer parts it. Takes an accent colour and seed, so each case page reuses it in its own colour.
-- `Home.js`, `home.css`: homepage sections.
-- `CvePage.js`, `cve.css`: one layout for every finding at `/cve/<CVE-ID>`: hero and status badges, plain-terms summary, scroll-driven attack path, timeline, coverage, evidence, pattern, next case.
-- `data/findings.js`: the nine case files. Every date, score, version and article was read from the linked public source. Add a finding here and its page, homepage row and static build entry follow. `findings.test.js` checks ids, link shape, date order and path structure.
-- `studio.css`: design tokens (colour, type, spacing, easing) and shared primitives. Raw values belong here.
+- `Shell.js` manages navigation and route transitions. Wheel and touch scrolling stay native. GSAP animates explicit shortcuts, which stop on input.
+- `Surface.js` renders the glass sculpture and case backgrounds. `Flagship.js` and `eclipse.js` coordinate the Langflow chapters. Their static alternatives in `public/editorial/` are browser captures of the same scenes.
+- `LongLived.js` pairs the Samba and PHP-FPM timelines. `Impact.js`, `Globe.js` and `CoverageLibrary.js` present coverage and credits. `Gallery.js` contains the six project prints.
+- Hold or tap the hero to open the layers. Press G for the full chapter menu. Sound is opt-in and local to the tab. Reduced motion keeps buttons, sliders and deep links available.
+- `Moments.js` and `Stage.js` render the incident clock, the March 25 split view and links to the recorded talk. Dates and clipping sources are in `data/stories.js`.
+- `Constellation.js` locates the 14 cases by infrastructure, topic, severity and month. `Standards.js` uses the 169 published OLIR records in `data/olir.js`.
+- Swipe the open-source posters, drag with the mouse, use a horizontal wheel gesture or scroll over the labeled strip. The strip also supports keyboard input.
+- `CvePage.js` renders each case at `/cve/<CVE-ID>/`. The `#cv-lab` fragment links directly to the interactive patch review. Its assertions are pseudocode describing expected behavior.
+- When adding a case, update `data/findings.js`, `data/findingIndex.js`, `data/reviews.js` and the corresponding visual in `demo/scenes.js`. Include an upstream reference in the evidence list for the patch review. `npm test` checks the records, references and review coverage.
+- `scripts/finalize-build.mjs` writes each case to a static HTML page and generates the sitemap and feed.
 
-The earlier designer homepage stays in `src/designer/` and is reachable at `/preview/legacy` in development. `/exploits` is unchanged. `scripts/finalize-build.mjs` now also writes a static `build/cve/<CVE-ID>/index.html` per finding with its own title and description.
+The earlier designer homepage remains available at `/preview/legacy` in development.
 
 ## Earlier designer build notes
 
