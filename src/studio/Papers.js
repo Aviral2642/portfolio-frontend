@@ -6,8 +6,8 @@ import {scholarProfile} from './data/media';
 import './papers.css';
 
 const selection = [
-  [3,'LLM unlearning','How much work does a model have to do to forget a training example? I studied computational limits on unlearning and proposed protocols for removing learned information.', 'View ICLR poster'],
-  [2,'Agent networks','We borrowed a question from epidemiology. When one agent passes information to its tools, under what conditions will it keep spreading through the network?', 'Read the FAST abstract'],
+  [3,'LLM unlearning',null, 'View ICLR poster'],
+  [2,'Agent networks',null, 'Read the FAST abstract'],
   [11,'Model behavior',null,'Read the preprint'],
   [9,'State operations','We examined the changing objectives and tactics of state-sponsored cyber operations and what those changes mean for national security.', 'View IEEE paper'],
   [10,'Connected devices','We proposed a framework that brings detection and mitigation into the same real-time process for connected devices.', 'View IEEE paper'],

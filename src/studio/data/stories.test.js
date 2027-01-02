@@ -1,4 +1,5 @@
 import {chapters, cactus, editions, march, clockStart, clockEnd, clockMinutes} from './stories';
+import {findingById} from './findings';
 import {research} from '../../data/research';
 import {flagship, citations} from './impact';
 import {media} from './media';
@@ -25,7 +26,7 @@ describe('portfolio chapters', () => {
   it('distinguishes the two Hacker News clippings and preserves the original speaker', () => {
     const thn = editions.filter(e => e.outlet === 'The Hacker News');
     expect(thn.map(e => e.subject)).toEqual(['Langflow', 'PHP-FPM']);
-    expect(editions[0]).toBe(thn[0]);
+    expect(editions[0].subject).toBe('OAuth2 Proxy');
     expect(new Set(editions.map(e => e.url)).size).toBe(editions.length);
     for (const e of thn) {
       const excerpt = citations.find(c => c.url === e.url);
@@ -37,9 +38,14 @@ describe('portfolio chapters', () => {
   it('uses source-linked clippings and distinct publications with proper attribution', () => {
     const urls = new Set([...media,...citations].map(c=>c.url));
     for (const e of editions) {
-      expect(urls.has(e.url)).toBe(true);
       expect(new Date(e.date).toISOString().slice(0,10)).toBe(e.date);
-      expect(e.quote+e.attribution).toContain('Aviral Srivastava');
+      if (e.summary) {
+        expect(findingById(e.caseId).press.map(p => p.url)).toContain(e.url);
+        expect(e.quote).toBeUndefined();
+      } else {
+        expect(urls.has(e.url)).toBe(true);
+        expect(e.quote+e.attribution).toContain('Aviral Srivastava');
+      }
     }
     expect(new Set(research.map(r=>r.pdfUrl)).size).toBe(research.length);
     for (const paper of research) {

@@ -7,6 +7,7 @@ import {readFile, writeFile, mkdir, rm} from 'node:fs/promises';
 // Deployment packages reviewed content only; research synchronization is manual.
 
 const {findings} = await import('../src/studio/data/findings.js');
+const {amazonWork, researchTools, gcve, academicService} = await import('../src/studio/data/background.js');
 const {SITE, HOME_TITLE, HOME_DESCRIPTION, caseTitle, caseDescription, caseUrl} = await import('../src/studio/data/caseMeta.js');
 const {families} = await import('../src/studio/data/findingIndex.js');
 const {reviews} = await import('../src/studio/data/reviews.js');
@@ -82,28 +83,31 @@ const homePre = `
 <section id="long-lived"><h2>A decade in plain sight</h2>${list(longLived.map(h => link(`/cve/${h.id}/`, h.name + ' · ' + h.age + ' years') + ' ' + esc(h.impact) + ' ' + link(h.href, h.source)))}</section>
 <section id="impact"><h2>After disclosure</h2>${list([...coverage, ...outcomes].map(c => link(c.url, c.outlet || c.name) + ' · ' + esc(c.detail)))}</section>
 <section id="credits"><h2>In their words</h2>${list(citations.map(c => link(c.url, c.source) + ' · ' + esc(c.context) + ' · ' + (c.speaker ? esc(c.speaker) + ' · ' : '') + '“' + esc(c.quote) + '”'))}</section>
-<section id="findings"><h2>Vulnerability disclosures</h2><p>${findings.length} published CVEs, including ${findings.filter(f => f.severity === 'Critical').length} Critical. Latest publication · ${link('/cve/CVE-2026-162896/', 'OAuth2 Proxy, CVE-2026-162896')} (9.3 Critical).</p>${list(findings.map(findingLine), 'ol')}</section>
+<section id="findings"><h2>Vulnerability disclosures</h2><p>${findings.length} published CVEs, including ${findings.filter(f => f.severity === 'Critical').length} Critical. Latest publication · ${link('/cve/CVE-2026-162896/', 'OAuth2 Proxy, CVE-2026-162896')} (9.3 Critical). ${link(gcve, 'GCVE researcher credits')}.</p>${list(findings.map(findingLine), 'ol')}</section>
 <section><h2>Research archive: exploits and analysis</h2><p>${exploits.length} analyses of Linux kernel n-days and AI infrastructure vulnerabilities, with root cause, reproduction and detection notes. ${link('/exploits/', 'Open the archive')}.</p></section>
 <section id="recognition"><h2>Recognition</h2>${list([
     'Pwnie Awards 2026 nominee, Best Server-Side / Cloud Bug, for the Langflow research',
     `CVE-2026-33017 listed in the CISA Known Exploited Vulnerabilities catalog`,
     link('https://csrc.nist.gov/projects/olir/informative-reference-catalog/details?referenceId=198', 'NIST OLIR contribution: OWASP LLM Top 10 v2.0 mapped to NIST CSF 2.0'),
-    'RSA Security Scholar 2025', 'OSCP and CCSK v5', 'Cybersecurity Innovator of the Year, BSides Bangalore',
+    link('https://s4e.io/blog/top-10-ai-vulnerabilities-2026', 'Langflow ranked second in S4E’s top ten AI vulnerabilities'),
+    link('https://detectify.com/vulnerability-intel-report-2026', 'Langflow ranked fourth in Detectify’s annual report'),
+    'RSA Security Scholar 2025', 'OSCP, CCSK v5 and CEH Practical', 'Cybersecurity Innovator of the Year, BSides Bangalore',
   ])}</section>
-<section id="press"><h2>In print</h2>${list(editions.map(e => link(e.url, e.title) + ' · ' + esc(e.outlet) + ' · ' + esc(e.date)))}<h3>Named coverage</h3>${list(media.map(p => link(p.url, `${p.outlet} · ${p.detail}`)))}</section>
+<section id="press"><h2>In print</h2>${list(editions.map(e => link(e.url, e.title) + ' · ' + esc(e.outlet) + ' · ' + esc(e.date) + (e.summary ? ' · ' + esc(e.summary) + ' · ' + link('/cve/' + e.caseId + '/', e.caseId) : '')))}<h3>Named coverage</h3>${list(media.map(p => link(p.url, `${p.outlet} · ${p.detail}`)))}</section>
 <section id="experience"><h2>Work experience</h2>${list([
     'Amazon. Security Engineer, Ads Product Security. Sunnyvale, California. June 2025 to present.',
+    ...amazonWork,
     'Penn State University. Teaching Assistant, red teaming and CTFs. 2023 to 2024.',
     'Six security internships. Malware reverse engineering, secure DevOps, governance and risk. 2022 to 2023.',
   ])}</section>
-<section id="education"><h2>Education</h2>${list(['The Pennsylvania State University. Master of Science, Cybersecurity Analytics and Operations. 4.0 GPA. May 2025.', 'Amity University. Bachelor of Technology, Computer Science. 2023.'])}</section>
+<section id="education"><h2>Education</h2>${list(['The Pennsylvania State University. Master of Science, Cybersecurity Analytics and Operations. 4.0 GPA. May 2025.', 'Amity University. Bachelor of Technology, Computer Science. July 2023.'])}</section>
 <section id="contributions"><h2>NIST accepted my mapping</h2>${list(contributions.map(c => c.merge
   ? '<span id="xgboost">' + link(c.url, c.name) + ' · ' + esc(c.text) + ' ' + esc(c.detail) + '</span> · ' + [link(c.article, 'My account'), link(c.issue, 'Maintainer discussion'), link(c.merge, 'Merged PR #12113'), link(c.loader, 'C++ check'), link(c.release, 'Release notes')].join(' · ')
   : link(c.url, c.name) + ' · ' + esc(c.text)))}</section>
-<section id="work"><h2>Open source</h2>${list(projects.map(p => `${link(p.githubUrl, p.title)}`))}</section>
+<section id="work"><h2>Open source</h2><p>${esc(researchTools)}</p>${list(projects.map(p => `${link(p.githubUrl, p.title)} · ${esc(p.description)}`))}</section>
 <section id="speaking"><h2>Conference talks</h2><p>${link(scholarProfile,'2025 RSA Conference Security Scholar')} · ${link(march.session,'2026 RSAC speaker')}</p><h3 id="cactuscon">${link(cactus,'CactusCon 14 · Agents Under Siege')}</h3>${list(chapters.map(c=>link(c.url,c.stamp + ' · ' + c.title)))}<h3>Talks</h3>${list(speaking.map(s => `${esc(s.conference)} (${esc(s.year)}): ${esc(s.title)}`))}<p>${link(profiles.speaker, 'Speaker profile')}</p></section>
 <section><h2>Expertise</h2>${list(skills.map(k => `${esc(k.title)}: ${esc(k.description)}`))}</section>
-<section id="writing"><h2>Writing</h2><p>${link(scholarProfile,'Penn State')} reported more than 20 peer-reviewed publications in its 2025 profile.</p><h3>Articles</h3>${list(blogPosts.map(b => link(b.url, b.title)))}<h3>Selected conference papers, workshops and preprints</h3>${list(research.map(r => `${link(r.pdfUrl, r.title)} (${esc(r.venue)})`))}
+<section id="writing"><h2>Writing</h2><p>${link(scholarProfile,'Penn State')} reported more than 20 peer-reviewed publications in its 2025 profile.</p><p>${esc(academicService)}</p><h3>Articles</h3>${list(blogPosts.map(b => link(b.url, b.title)))}<h3>Selected conference papers, workshops and preprints</h3>${list(research.map(r => `${link(r.pdfUrl, r.title)} (${esc(r.venue)}) · ${esc(r.description)}`))}
 <p>${[link(profiles.medium, 'Medium'), link(profiles.hackernoon, 'HackerNoon'), link(profiles.scholar, 'Google Scholar'), link(profiles.htb, 'Hack The Box')].join(' · ')}</p></section>
 <footer id="contact"><p>Contact ${link(profiles.linkedin, 'LinkedIn')}.</p></footer>`;
 const homeLd = [

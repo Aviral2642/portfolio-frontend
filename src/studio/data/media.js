@@ -1,6 +1,7 @@
 export const scholarProfile = 'https://www.psu.edu/news/information-sciences-and-technology/story/ist-cybersecurity-graduate-named-rsa-conference-security';
 
 export const media = [
+  {year: '2026', outlet: 'Lutra Security', detail: 'OAuth2 Proxy finder credit in the CVE Field Guide', url: 'https://fieldguide.lutrasecurity.com/CVE-2026-162896/'},
   {year: '2026', outlet: 'The Hacker News', detail: 'Interview on the Langflow vulnerability', url: 'https://thehackernews.com/2026/03/critical-langflow-flaw-cve-2026-33017.html'},
   {year: '2026', outlet: 'Help Net Security', detail: 'How I discovered the Langflow flaw while reviewing an earlier fix', url: 'https://www.helpnetsecurity.com/2026/03/27/cve-2026-33017-cve-2026-33634-exploited/'},
   {year: '2026', outlet: 'Snyk', detail: 'Researcher credit for cross-tenant GPU memory disclosure in vLLM', url: 'https://security.snyk.io/vuln/SNYK-PYTHON-VLLM-17372775'},

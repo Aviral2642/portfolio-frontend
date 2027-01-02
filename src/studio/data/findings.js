@@ -2,6 +2,7 @@
 // from the public source linked next to it (advisory, CVE record, NVD, vendor
 // release, publication). Sections with no data are not rendered.
 import {checkPoint, creditFor, ine, proxyAdvisory, sourceFor, unit42} from './impact.js';
+import {rankFindings} from './findingIndex.js';
 import {blogPosts} from '../../data/blog.js';
 
 const post = id => blogPosts.find(p => p.id === id)?.url;
@@ -79,8 +80,9 @@ export const findings = [
       {date: '2026-09-15', event: 'INE publishes a walkthrough with a hands-on lab', url: ine},
     ],
     press: [
+      {outlet: "S4E", title: "Ranked Langflow second among ten AI vulnerabilities of 2026", url: "https://s4e.io/blog/top-10-ai-vulnerabilities-2026", kind: "Industry ranking"},
+      {outlet: "CVE Tools", title: "Credits Aviral Srivastava and links his account of the discovery", url: "https://cve.tools/blog/cve-2026-33017-langflow-build-public-tmp-unauth-rce-breakdown", kind: "Named credit"},
       {outlet: "Detectify", title: "Ranked Langflow fourth among 15 vulnerabilities in its 2026 intelligence report", url: "https://detectify.com/vulnerability-intel-report-2026", kind: "Industry report"},
-      {outlet: "VPNCentral", title: "Named Aviral Srivastava in its account of the Langflow discovery", url: "https://vpncentral.com/critical-langflow-flaw-was-exploited-within-20-hours-exposing-ai-pipelines-to-unauthenticated-rce/", kind: "Named credit"},
       {outlet: 'Unit 42', title: 'Palo Alto Networks documents an AI agent’s failed attempt to exploit the Langflow flaw', url: unit42, date: '2026-07-30', kind: 'Incident report'},
       {outlet: 'BleepingComputer', title: 'Reporting on the AI agent campaign investigated by Unit 42', url: 'https://www.bleepingcomputer.com/news/security/hacker-uses-deepseek-ai-to-autonomously-attack-vulnerable-servers/', date: '2026-07-31', kind: 'Follow-up'},
       {outlet: 'COFFSec', title: 'Langflow among ten impactful CVEs of 2026', url: 'https://coffsec.medium.com/the-10-impactful-cves-of-2026-and-how-each-one-worked-4ae7aa35ec63', date: '2026-12-15', kind: 'Year in review'},
@@ -184,6 +186,8 @@ export const findings = [
       {date: '2026-12-26', event: 'VulnCheck publishes CVE-2026-160086 and lists Aviral2642 as a finder', url: cve('CVE-2026-160086')},
     ],
     press: [
+      {outlet: "Ostorlab", title: "How the two authentik authentication bypasses differ", url: "https://blog.ostorlab.co/authentik-authentication-bypass-cve-2026-160086.html", kind: "Analysis"},
+      {outlet: "Ciphers Security", title: "Identifying affected forward-auth deployments", url: "https://cipherssecurity.com/authentik-cve-2026-160086/", kind: "Analysis"},
       {outlet: 'CyberSIXT', title: 'Follow-up on the authentik login bypass', url: 'https://cybersixt.com/originals/authentik-cve-2026-160086', date: '2026-12-27', kind: 'Reporting'},
       {outlet: 'ForeThreat', title: 'The two fixes in authentik’s November security releases', url: 'https://forethreat.com/news/authentik-cve-2026-160086-nginx-forward-auth-bypass-dec-2026/', date: '2026-12-26', kind: 'Reporting'},
       {outlet: 'Rescana', title: 'How the authentik flaws affected protected applications and accounts', url: 'https://www.rescana.com/post/authentik-cve-2026-160087-cve-2026-160086-oauth2-proxy-authentication-bypass-upgrade-now', date: '2026-12-26', kind: 'Analysis'},
@@ -236,6 +240,7 @@ export const findings = [
       {date: '2026-12-22', event: 'Red Hat publishes the CVE record with my reporter credit', url: cve('CVE-2026-135115')},
     ],
     press: [
+      {outlet: "The Hacker News", title: "December 28 weekly recap lists the Samba CVE", url: "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html", kind: "News roundup"},
       {outlet: "TrueNAS", title: "Backported the Samba fix for Community and Enterprise systems running SMB", url: "https://security.truenas.com/scale/impact-statements/samba-2026-12-17-security-release/", kind: "Vendor response"},
       {outlet: 'California OES', title: 'California’s Cybersecurity Integration Center includes the local RPC flaw in CAL-CSIC-202612-A-020', url: calCsic, date: '2026-12-22', kind: 'Advisory'},
       {outlet: 'GARNET CSIRT', title: 'Ghana’s research and education network highlights three priority Samba vulnerabilities', url: garnet, date: '2026-12-22', kind: 'Advisory'},
@@ -291,6 +296,7 @@ export const findings = [
       {date: '2026-12-10', event: 'CVE record published', url: cve('CVE-2026-121991')},
     ],
     press: [
+      {outlet: "Red Hat", title: "Product Security acknowledgement and affected product releases", url: "https://access.redhat.com/security/cve/CVE-2026-121991", kind: "Named credit"},
       {outlet: 'Valtry', title: 'Apache mod_ssl flaw bypasses client certificates (CVE-2026-121991)', url: 'https://valtry.co.uk/news/apache-mod-ssl-sslverifyclient-use-after-free-cve-2026-121991', date: '2026-12-09'},
       {outlet: 'Valtry', title: 'Apache mod_http2 GOAWAY assertion crash (CVE-2026-141404)', url: 'https://valtry.co.uk/news/apache-mod-http2-goaway-assertion-dos-cve-2026-141404', date: '2026-12-10', kind: 'Named credit'},
       {outlet: 'NHS England', title: 'Apache releases security updates for Apache HTTP Server', url: 'https://digital.nhs.uk/cyber-alerts/2026/cc-4917', date: '2026-12-10', kind: 'Cyber alert'},
@@ -301,6 +307,10 @@ export const findings = [
       {outlet: 'Openwall', title: 'Apache’s 2.4.72 release announcement on oss-security', url: 'https://www.openwall.com/lists/oss-security/2026/12/09/29', date: '2026-12-09', kind: 'Vendor disclosure'},
     ],
     evidence: [
+      {kind: "Downstream fix", label: "RHSA-2026:112718 · Red Hat Hardened Images", url: "https://access.redhat.com/errata/RHSA-2026:112718"},
+      {kind: "Downstream fix", label: "RHSA-2026:119836 · Red Hat Enterprise Linux 8", url: "https://access.redhat.com/errata/RHSA-2026:119836"},
+      {kind: "Downstream fix", label: "RHSA-2026:119901 · Red Hat Enterprise Linux 9", url: "https://access.redhat.com/errata/RHSA-2026:119901"},
+      {kind: "Downstream fix", label: "RHSA-2026:119902 · Red Hat Enterprise Linux 10", url: "https://access.redhat.com/errata/RHSA-2026:119902"},
       {kind: 'Write-up', label: 'My Apache HTTP Server write-up', url: post(19)},
       {kind: 'Advisory', label: 'Apache HTTP Server security advisory', url: apache('CVE-2026-121991')},
       {kind: 'Patch', label: 'Limit the request reference to the access check', url: sslFix},
@@ -351,6 +361,7 @@ export const findings = [
       {date: '2026-12-10', event: 'CVE record published', url: cve('CVE-2026-141404')},
     ],
     press: [
+      {outlet: "Red Hat", title: "Product Security acknowledgement and affected product releases", url: "https://access.redhat.com/security/cve/CVE-2026-141404", kind: "Named credit"},
       {outlet: 'Valtry', title: 'Apache mod_http2 GOAWAY assertion crash (CVE-2026-141404)', url: 'https://valtry.co.uk/news/apache-mod-http2-goaway-assertion-dos-cve-2026-141404', date: '2026-12-10', kind: 'Named credit'},
       {outlet: 'KrCERT/CC', title: 'Apache 제품 보안 업데이트 권고', url: sourceFor('South Korea'), date: '2026-12-14', kind: 'Security notice'},
       {outlet: 'Cyber Security News', title: 'Apache HTTP Server fixes 14 vulnerabilities, including authentication bypass and denial of service', url: 'https://cybersecuritynews.com/apache-http-server-discloses-14-flaws/', date: '2026-12-10'},
@@ -360,6 +371,10 @@ export const findings = [
       {outlet: 'Openwall', title: 'Apache’s 2.4.72 release announcement on oss-security', url: 'https://www.openwall.com/lists/oss-security/2026/12/09/29', date: '2026-12-09', kind: 'Vendor disclosure'},
     ],
     evidence: [
+      {kind: "Downstream fix", label: "RHSA-2026:112930 · Red Hat Enterprise Linux 10", url: "https://access.redhat.com/errata/RHSA-2026:112930"},
+      {kind: "Downstream fix", label: "RHSA-2026:113232 · Red Hat Enterprise Linux 9", url: "https://access.redhat.com/errata/RHSA-2026:113232"},
+      {kind: "Downstream fix", label: "RHSA-2026:115664 · Red Hat OpenShift GitOps 1.21", url: "https://access.redhat.com/errata/RHSA-2026:115664"},
+      {kind: "Downstream fix", label: "RHSA-2026:115665 · Red Hat OpenShift GitOps 1.22", url: "https://access.redhat.com/errata/RHSA-2026:115665"},
       {kind: 'Write-up', label: 'My Apache HTTP Server write-up', url: post(19)},
       {kind: 'Advisory', label: 'Apache HTTP Server security advisory', url: apache('CVE-2026-141404')},
       {kind: 'Detection', label: 'Tenable Nessus plugin 397523', url: 'https://www.tenable.com/plugins/nessus/397523'},
@@ -416,6 +431,9 @@ export const findings = [
       {date: '2026-11-19', event: 'BleepingComputer reports on the release', url: 'https://bleepingcomputer.com/news/security/php-security-updates-fix-18-flaws-including-critical-rce-bugs'},
     ],
     press: [
+      {outlet: "RadioCSIRT", title: "French-language security briefing covers the PHP-FPM finding in episode 805", url: "https://www.podcastics.com/podcast/episode/ep805-vmware-vcenter-kev-de-la-cisa-flash-info-du-jeudi-19-novembre-2026-440382/", kind: "Podcast"},
+      {outlet: "Barracuda Networks", title: "Product assessment covering the November PHP vulnerabilities", url: "https://trust.barracuda.com/security/multiple-php-vulnerabilities", kind: "Vendor assessment"},
+      {outlet: "Sitecore", title: "Customer update on PHP security issues and the results of its assessment", url: "https://trust.sitecore.com/updates", kind: "Customer statement"},
       {outlet: "Security Now!", title: "Steve Gibson discussed the PHP-FPM finding in episode 1106", url: "https://www.grc.com/sn/sn-1106-notes.pdf", kind: "Podcast"},
       {outlet: "Cloudflare", title: "Added a managed WAF rule for PHP-FPM request smuggling, initially in log mode", url: "https://blog.cloudflare.com/phpaftershell-waf-protection/", kind: "Vendor response"},
       {outlet: "Wordfence", title: "Confirmed unauthenticated code execution in an isolated WordPress lab", url: "https://www.wordfence.com/blog/2026/11/cve-2026-129289-wordpress-php-vulnerabilities/", kind: "Independent validation"},
@@ -444,6 +462,7 @@ export const findings = [
       {outlet: 'Tech Bytes', title: 'PHP Patches Seven Critical RCE Vulnerabilities', url: 'https://techbytes.app/posts/php-patches-seven-critical-rce-vulnerabilities/', date: '2026-11-19'},
     ],
     evidence: [
+      {kind: "Transcript", label: "Steve Gibson on the PHP-FPM fix in Security Now! episode 1106", url: "https://twit.tv/posts/transcripts/security-now-1106-transcript"},
       {kind: 'Database', label: 'Snyk vulnerability record', url: 'https://security.snyk.io/vuln/SNYK-UNMANAGED-PHP-22743464'},
       {kind: 'Write-up', label: 'My PHP-FPM write-up', url: post(18)},
       {kind: 'Advisory', label: 'GitHub Security Advisory GHSA-qc49-hpvq-g2w6', url: 'https://github.com/php/php-src/security/advisories/GHSA-qc49-hpvq-g2w6'},
@@ -501,6 +520,7 @@ export const findings = [
       {date: '2026-11-16', event: 'CVE record and NVD entry published', url: nvd('CVE-2026-115563')},
     ],
     press: [
+      {outlet: "Arviser", title: "Analysis of OAuth credential handling in the MCP Python SDK", url: "https://arviser.com/guides/mcp-python-sdk-oauth-cve-2026-115563", kind: "Technical coverage"},
       {outlet: 'The Hacker News', title: 'Official MCP Python SDK Flaw Can Let Malicious Servers Steal OAuth Credentials', url: 'https://thehackernews.com/2026/09/official-mcp-python-sdk-flaw-can-let.html', date: '2026-09-29'},
       {outlet: 'Cloud Security Alliance', title: 'The MCP Python SDK OAuth Flaw and the Cost of Implicit Trust', url: 'https://labs.cloudsecurityalliance.org/research/csa-research-note-mcp-python-sdk-oauth-flaw-20260930-csa-sty/', date: '2026-09-30'},
       {outlet: 'WorkOS', title: 'Three MCP auth bugs in 30 days, one root cause: Trusting what the other side said', url: 'https://workos.com/blog/mcp-auth-bugs-trusting-the-other-side', date: '2026-10-02'},
@@ -566,6 +586,7 @@ export const findings = [
       {date: '2026-10-06', event: 'CVE record, GitHub Advisory Database entry and NVD entry published', url: nvd('CVE-2026-104850')},
     ],
     press: [
+      {outlet: "Cloud Security Alliance", title: "November 9 CISO briefing covers credential redirection in the TypeScript SDK", url: "https://labs.cloudsecurityalliance.org/research/ciso-daily-briefing-20261109/", kind: "Research briefing"},
       {outlet: 'The Injection', title: 'MCP TypeScript SDK OAuth client could leak credentials to servers', url: 'https://theinjection.dev/items/mcp-typescript-sdk-oauth-credential-leak/', date: '2026-10-07', kind: 'Credits Aviral2642'},
       {outlet: 'IBM', title: 'Planning Analytics Local security update', url: 'https://www.ibm.com/support/pages/security-bulletin-ibm-planning-analytics-local-affected-security-vulnerabilities-5', date: '2026-12-18', kind: 'Vendor bulletin'},
       {outlet: 'IBM', title: 'Multiple vulnerabilities in DevOps Solution Workbench', url: 'https://www.ibm.com/support/pages/security-bulletin-multiple-vulnerabilities-ibm-devops-solution-workbench-11', date: '2026-11-04', kind: 'Vendor bulletin'},
@@ -626,6 +647,7 @@ export const findings = [
       {date: '2026-08-04', event: 'CVE record, GitHub Advisory Database entry and NVD entry published', url: nvd('CVE-2026-69258')},
     ],
     press: [
+      {outlet: "Mallory", title: "Intelligence timeline cites Aviral Srivastava’s Flowise research", url: "https://mallory.ai/stories/019fcdc3-6202-734c-8e3c-25d0f869ec71", kind: "Named credit"},
       {outlet: 'SecureLayer7', title: 'CVE-2026-69258: Flowise overrideConfig property injection in the Prediction API', url: 'https://securelayer7.net/lab/cve-2026-69258-flowise-overrideconfig-property-injection-prediction-api', date: '2026-08-04'},
     ],
     evidence: [
@@ -678,6 +700,9 @@ export const findings = [
       {date: '2026-08-10', event: 'CVE-2026-73081 reserved', url: cve('CVE-2026-73081')},
       {date: '2026-08-11', event: 'CVE record and NVD entry published', url: nvd('CVE-2026-73081')},
     ],
+    press: [
+      {outlet: "Endor Labs", title: "Included in a review of vulnerabilities in AI workflow automation", url: "https://www.endorlabs.com/learn/hacking-your-life-with-ai-can-get-you-hacked", kind: "Research report"},
+    ],
     evidence: [
       {kind: 'Advisory', label: 'GitHub Security Advisory GHSA-3pfv-m69p-5fv5', url: 'https://github.com/activepieces/activepieces/security/advisories/GHSA-3pfv-m69p-5fv5'},
       {kind: 'Release', label: 'Activepieces 0.80.0', url: 'https://github.com/activepieces/activepieces/releases/tag/0.80.0'},
@@ -728,6 +753,9 @@ export const findings = [
       {date: '2026-07-17', event: 'Security advisory GHSA-gr3h-c2j7-r52g published', url: 'https://github.com/activepieces/activepieces/security/advisories/GHSA-gr3h-c2j7-r52g'},
       {date: '2026-08-10', event: 'CVE-2026-73083 reserved', url: cve('CVE-2026-73083')},
       {date: '2026-08-11', event: 'CVE record and NVD entry published', url: nvd('CVE-2026-73083')},
+    ],
+    press: [
+      {outlet: "Endor Labs", title: "Included in a review of vulnerabilities in AI workflow automation", url: "https://www.endorlabs.com/learn/hacking-your-life-with-ai-can-get-you-hacked", kind: "Research report"},
     ],
     evidence: [
       {kind: 'Advisory', label: 'GitHub Security Advisory GHSA-gr3h-c2j7-r52g', url: 'https://github.com/activepieces/activepieces/security/advisories/GHSA-gr3h-c2j7-r52g'},
@@ -889,6 +917,9 @@ export const findings = [
       {date: '2026-03-16', event: 'NVD entry published', url: nvd('CVE-2026-32628')},
       {date: '2026-03-18', event: 'AnythingLLM 1.11.2 released, the first tag containing the fix', url: 'https://github.com/Mintplex-Labs/anything-llm/releases/tag/v1.11.2'},
     ],
+    press: [
+      {outlet: "Indusface", title: "March WAF bulletin lists core-rule coverage for the SQL agent issue", url: "https://www.indusface.com/wp-content/uploads/2026/04/zero-day-vulnerability-report-march-2026.pdf", kind: "Vendor response"},
+    ],
     evidence: [
       {kind: 'Advisory', label: 'GitHub Security Advisory GHSA-jwjx-mw2p-5wc7', url: 'https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-jwjx-mw2p-5wc7'},
       {kind: 'Patch', label: 'Fix SQL injection in SQL Agent plugin via parameterized queries', url: 'https://github.com/Mintplex-Labs/anything-llm/commit/334ce052f063b53a4275518cbed3bab357695d7e'},
@@ -933,6 +964,9 @@ export const findings = [
       {date: '2026-12-31', event: 'VulnCheck publishes the CVE and credits six finders', url: cve('CVE-2026-162896')},
     ],
     press: [
+      {outlet: "Lutra Security", title: "Field Guide lists Aviral Srivastava among the six finders", url: "https://fieldguide.lutrasecurity.com/CVE-2026-162896/", kind: "Named credit"},
+      {outlet: "Brandefense", title: "Blackhole recorded one chat post mentioning the CVE", url: "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-162896/", kind: "Threat intelligence"},
+      {outlet: "SecurityOnline", title: "CVE Watchtower lists affected releases and remediation", url: "https://securityonline.info/cve-watchtower/cve-2026-162896/", kind: "Tracking"},
       {outlet: 'Kyberkit', title: 'How 91 days passed between the fix and the CVE publication', kind: 'News coverage', date: '2026-12-31', url: 'https://kyberkit.com/en/articles/oauth2-proxy-cve-2026-162896-skip-auth-bypass'},
       {outlet: 'Degreed', title: 'Customer assessment found production unaffected and internal use already patched', kind: 'Customer statement', url: 'https://degreed.zendesk.com/hc/en-us/articles/32960251661084-Degreed-Not-Impacted-by-OAuth2-Proxy-Vulnerability-CVE-2026-162896'},
       {outlet: 'Valitron AB', title: 'Swedish security firm briefs operators on the authentication bypass', kind: 'Security bulletin', url: 'https://www.valitron.se/lang/en/news/2026-12-31-oauth2-proxy-cve-2026-162896/'},
@@ -949,6 +983,6 @@ export const findings = [
     ],
     pattern: {title: 'Which route did the proxy authorize?', text: 'A gateway’s access decision has to follow the resource all the way to the application. This matters wherever private and public routes share a backend.'},
   },
-];
+].sort(rankFindings);
 
 export const findingById = id => findings.find(f => f.id.toLowerCase() === String(id).toLowerCase());

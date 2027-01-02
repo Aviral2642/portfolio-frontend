@@ -29,6 +29,7 @@
 .pr-by { margin-block:1.15rem; color:var(--dye) }
 .pr-text blockquote { font:italic clamp(1.25rem,1.98vw,2.15rem)/1.18 Georgia,serif; margin-bottom:.6rem; max-width:38ch; color:var(--dye); letter-spacing:-.02em }
 .pr-text p { font-size:clamp(.76rem,.96vw,1rem); line-height:1.4 }
+.pr-text .pr-summary { font:normal clamp(1.15rem,1.85vw,1.85rem)/1.28 Georgia,serif; max-width:40ch }
 .pr-foot { border-top:1px solid; padding-top:.45rem }
 .pr-foot a { text-transform:none; font:600 .9rem var(--f-body); letter-spacing:normal; color:var(--dye) }
 .pr-picker { justify-content:center; flex-wrap:wrap; gap:0 2rem; margin-top:clamp(2.5rem,5vw,5.5rem) }

@@ -3,6 +3,7 @@ import {scholarProfile} from './media.js';
 
 // Coordinates locate the organizations publishing these sources, not affected systems.
 export const coverage = [
+  {place: 'Sweden', lat: 59.33, lon: 18.07, id: 'CVE-2026-162896', product: 'OAuth2 Proxy', outlet: 'Valitron AB', detail: 'Valitron published a security bulletin on the affected OAuth2 Proxy routes and the fix in 7.15.5.', url: 'https://www.valitron.se/lang/en/news/2026-12-31-oauth2-proxy-cve-2026-162896/'},
   {place: 'Taiwan', lat: 25.03, lon: 121.56, id: 'CVE-2026-33017', product: 'Langflow', outlet: 'iThome', detail: 'Taiwanese technology publication iThome named me in its reporting on the discovery of the Langflow flaw.', url: 'https://www.ithome.com.tw/news/174606'},
   {place: 'California', lat: 38.58, lon: -121.49, id: 'CVE-2026-135115', product: 'Samba', outlet: 'Cal OES', detail: 'California’s Cybersecurity Integration Center included my local privilege escalation finding in its December Samba advisory.', url: 'https://www.caloes.ca.gov/wp-content/uploads/CSIC_Cyber_Advisory_Samba-Patches-Unauthenticated-Memory-Disclosure-in-svcctl-Service.pdf'},
   {place: 'Ghana', lat: 5.6, lon: -.19, id: 'CVE-2026-135115', product: 'Samba', outlet: 'GARNET CSIRT', detail: 'Ghana’s research and education network highlighted three Samba vulnerabilities for its members. My finding was one of them.', url: 'https://csirt.garnet.edu.gh/advisories/2026-021-samba-unauthenticated-password-hash-disclosure/'},
@@ -81,6 +82,7 @@ const named = [
 ];
 
 const credits = [
+  {quote: 'Aviral Srivastava', source: 'VulnCheck', context: 'OAuth2 Proxy · One of six finders in the CVE record', url: 'https://www.vulncheck.com/advisories/oauth2-proxy-7.5.1-before-7.15.5-authentication-bypass-via-skip-auth-path-matching'},
   {quote: 'The vulnerability CVE-2026-33017 was discovered by security researcher Aviral Srivastava', source: 'Cloud Security Alliance', context: 'Langflow · Research note', url: 'https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/03/CSA_research_note_langflow_cve_2026_33017_20260329-csa-styled.pdf'},
   {quote: 'Originally reported by Aviral Srivastava.', source: 'Samba', context: 'CVE-2026-135115 · Original reporter', url: 'https://www.samba.org/samba/security/CVE-2026-135115.html'},
   {quote: 'Aviral Srivastava discovered that Samba incorrectly determined whether local RPC clients were connecting as root.', source: 'Canonical', context: 'Ubuntu · USN-9885-1', url: 'https://ubuntu.com/security/notices/USN-9885-1'},

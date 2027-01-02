@@ -40,8 +40,24 @@ describe('findings data', () => {
   });
 
   it('keeps the homepage index identical to the case files', () => {
-    const short = findings.map(({id, product, family, score, severity, title, line, flags}) => ({id, product, family, score, severity, title, line, flags}));
+    const short = findings.map(({id, product, family, score, severity, title, line, flags, published}) => ({id, product, family, score, severity, title, line, flags, published}));
     expect(findingIndex).toEqual(short);
+  });
+
+  it('ranks disclosures by descending CVSS and shows the newest first for ties', () => {
+    for (const [i, current] of findings.entries()) {
+      if (!i) continue;
+      const previous = findings[i - 1];
+      expect(previous.score).toBeGreaterThanOrEqual(current.score);
+      if (previous.score === current.score) expect(previous.published >= current.published).toBe(true);
+    }
+  });
+
+  it('counts a source once per case', () => {
+    for (const finding of findings) {
+      const urls = (finding.press || []).map(p => p.url);
+      expect(new Set(urls).size, finding.id).toBe(urls.length);
+    }
   });
 
   it('finds an entry by id regardless of case', () => {

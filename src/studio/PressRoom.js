@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState} from 'react';
-import {Arrow, Ext} from './Shell';
+import {Arrow, Ext, Go} from './Shell';
 import {editions} from './data/stories';
 import {gsap, reducedMotion, ScrollTrigger} from './motion';
 import './pressRoom.css';
@@ -83,11 +83,13 @@ export default function PressRoom() {
             <div className="pr-text" key={index}>
               <h3>{item.title.split(/(CVE-\d+-\d+)/).map((part,i) => i%2 ? <bdi key={i}>{part}</bdi> : part)}</h3>
               <div className="pr-by">{item.byline}</div>
-              <blockquote cite={item.url}>{item.quote}</blockquote>
-              <p>{item.attribution}</p>
+              {item.summary ? <p className="pr-summary">{item.summary}</p> : <>
+                <blockquote cite={item.url}>{item.quote}</blockquote>
+                <p>{item.attribution}</p>
+              </>}
             </div>
           </div>
-          <div className="pr-foot"><span>Selected coverage · 2026</span><Ext href={item.url} data-cursor="Read">Read original</Ext></div>
+          <div className="pr-foot">{item.caseId ? <Go to={`/cve/${item.caseId}/`}>{item.caseId}</Go> : <span>Selected coverage · 2026</span>}<Ext href={item.url} data-cursor="Read">Read original</Ext></div>
         </article>
       </div>
     </div>

@@ -8,6 +8,7 @@ import Constellation from './Constellation';
 import Standards from './Standards';
 import Glyph from './Glyph';
 import {preloadCase} from './caseRoute';
+import {amazonWork, researchTools, gcve, academicService} from './data/background';
 import {HOME_TITLE} from './data/caseMeta';
 import {findingIndex as findings, themeOf} from './data/findingIndex';
 import March from './Moments';
@@ -44,7 +45,7 @@ const filters = [
 ];
 
 const projectNotes = [
-  ['AI / Security', 'Security assessment and adversary-emulation research for AI systems.'],
+  ['AI / Security', 'A Bayesian red team tool that maps tests of language models and AI agents to MITRE ATLAS.'],
   ['Threat modeling', 'A structured map of AI security threats, from model behavior down to infrastructure.'],
   ['Security tooling', 'Security testing and adversary-emulation tooling.'],
   ['Systems research', 'Low-level systems security research across kernel and virtualization boundaries.'],
@@ -168,6 +169,8 @@ function Recognition() {
   }, []);
   const rows = [
     ['2026', 'Pwnie Awards nominee', 'Best Server-Side / Cloud Bug, for the Langflow research', 'https://news.risky.biz/risky-bulletin-pwnie-awards-2026-winners/'],
+    ['2026', 'S4E’s top AI vulnerabilities', 'Langflow ranked second among ten AI vulnerabilities', 'https://s4e.io/blog/top-10-ai-vulnerabilities-2026'],
+    ['2026', 'Detectify’s annual ranking', 'Langflow ranked fourth among 15 vulnerabilities', 'https://detectify.com/vulnerability-intel-report-2026'],
     ['2026', 'CISA Known Exploited Vulnerabilities', 'CVE-2026-33017 added to the federal catalog', sources.kev],
     ['2026', 'NIST accepted my mapping', 'OWASP LLM Top 10 to CSF 2.0 · Final entry in the OLIR catalog', 'https://csrc.nist.gov/projects/olir/informative-reference-catalog/details?referenceId=198'],
     ['2026', 'Kamailio contributor', 'Security review of the SIP server', 'https://github.com/kamailio/kamailio-credits/pull/31'],
@@ -228,7 +231,7 @@ function Archive() {
       <div className="arc-content st-pad">
         <p className="st-meta"><b>Research archive</b>{count ? ` · ${count} analyses` : ''}</p>
         <h2 id="arc-title" className="st-display" data-rise>Exploits<br/><em>and analysis.</em></h2>
-        <div className="arc-foot"><p>Kernel n-day work and AI infrastructure research, written so someone else can reproduce it: root cause, reproduction, detection.</p><span className="st-link"><span>Open the archive</span><Arrow/></span></div>
+        <div className="arc-foot"><p>{researchTools}</p><span className="st-link"><span>Open the archive</span><Arrow/></span></div>
       </div>
     </Go>
   </section>;
@@ -285,8 +288,7 @@ function Experience() {
     <div className="exp-scope st-pad">
       <h3 className="st-lead">What I do at Amazon</h3>
       <div>
-        <p>I review how customer data moves between services, what permissions agents inherit and whether one tenant can reach another’s resources. I work with engineers to fix launch-blocking issues before release.</p>
-        <p>I also built a threat modeling assistant that cut assessment turnaround from <strong>days to hours</strong>.</p>
+        {amazonWork.map(text => <p key={text}>{text}</p>)}
       </div>
     </div>
     <ul className="exp-list st-pad">
@@ -310,7 +312,7 @@ function Education() {
   }, []);
   const schools = [
     {year: '2025', name: 'Penn State', full: 'The Pennsylvania State University', degree: 'Master of Science, Cybersecurity Analytics and Operations', note: '4.0 GPA · May 2025. I taught red teaming and capture-the-flag exercises as a teaching assistant.', img: '/editorial/penn-state.webp', alt: 'Old Main at Penn State at sunset'},
-    {year: '2023', name: 'Amity', full: 'Amity University', degree: 'Bachelor of Technology, Computer Science', note: 'Where the computer science foundation was built.', img: '/editorial/amity.webp', alt: 'Amity University campus at sunset'},
+    {year: '2023', name: 'Amity', full: 'Amity University', degree: 'Bachelor of Technology, Computer Science', note: 'Graduated in July 2023.', img: '/editorial/amity.webp', alt: 'Amity University campus at sunset'},
   ];
   return <section className="edu st-section st-pad" id="education" ref={root} aria-labelledby="edu-title">
     <div className="st-head">
@@ -355,7 +357,7 @@ function About() {
       <div className="about-copy">
         <p className="st-copy" data-fade>I work across identity systems, web servers and AI infrastructure. The questions stay simple. Who does the system think you are? What can you do with that trust?</p>
         <div className="about-links" data-fade>
-          <Ext href="/resume.pdf">Full background</Ext><Ext href={linkedin}>LinkedIn</Ext><Ext href={github}>GitHub</Ext>
+          <Ext href={gcve}>GCVE researcher credits</Ext><Ext href="/resume.pdf">Full background</Ext><Ext href={linkedin}>LinkedIn</Ext><Ext href={github}>GitHub</Ext>
         </div>
       </div>
     </div>
@@ -375,7 +377,7 @@ function Writing() {
   return <section className="write st-section st-pad" id="writing" aria-labelledby="write-title">
     <div className="st-head">
       <div><h2 id="write-title" className="st-display" data-rise>Papers &amp;<br/><em>writing.</em></h2></div>
-      <p className="st-head-side" data-fade>{blogPosts.length} articles and {research.length} selected works, including conference papers, workshop research and preprints.</p>
+      <p className="st-head-side" data-fade>{blogPosts.length} articles and {research.length} selected works, including conference papers, workshop research and preprints. {academicService}</p>
     </div>
     <Papers/>
     <ul className="write-channels">

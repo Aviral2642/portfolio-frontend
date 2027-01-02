@@ -32,9 +32,7 @@ const edges = points.flatMap(a => points.filter(b => b.i > a.i &&
   (b.family === a.family || b.infrastructure === a.infrastructure)).map(b => [a.i, b.i]));
 const facets = [['infrastructure', 'Infrastructure'], ['label', 'Topic'], ['severity', 'Impact']];
 const mo = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
-const mobileOrder = [12,13,6,0,11,1,8,7,2,9,10,3,5,4,14];
-const small = points.map(({i}) => {
-  const n = mobileOrder.indexOf(i);
+const small = points.map(({i: n}) => {
   return {x: 16 + n%3*34, y: 8 + Math.floor(n/3)*19 + (n%3 === 1 ? 3 : 0)};
 });
 

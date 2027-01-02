@@ -2,7 +2,7 @@ export const projects = [
   {
     id: 1,
     title: 'AdversaryPilot',
-    description: 'AI-powered adversary emulation platform that automates red team operations using LLM-driven attack planning, execution, and reporting.',
+    description: 'A Bayesian red team tool that maps tests of language models and AI agents to MITRE ATLAS.',
     technologies: ['Python', 'LLMs', 'Red Team', 'MITRE ATT&CK', 'Automation'],
     githubUrl: 'https://github.com/Aviral2642/AdversaryPilot',
     liveUrl: 'https://github.com/Aviral2642/AdversaryPilot',

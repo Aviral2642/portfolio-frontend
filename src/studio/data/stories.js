@@ -31,6 +31,27 @@ export const chapters = [
 
 export const editions = [
   {
+    outlet: 'Kyberkit', date: '2026-12-31', byline: 'Kyberkit editorial team',
+    title: 'OAuth2 Proxy’s fix preceded its CVE by 91 days',
+    summary: 'OAuth2 Proxy shipped version 7.15.5 on October 1. Kyberkit explains why scanners that rely on CVE numbers could miss the fix until December 31.',
+    caseId: 'CVE-2026-162896', subject: 'OAuth2 Proxy', ink: '#135854',
+    url: 'https://kyberkit.com/en/articles/oauth2-proxy-cve-2026-162896-skip-auth-bypass',
+  },
+  {
+    outlet: 'Detectify', date: '2026-12-02', byline: '2026 Vulnerability Intelligence Report',
+    title: 'Langflow ranks fourth in Detectify’s annual report',
+    summary: 'Detectify ranked 15 vulnerabilities using exploitation probability, media coverage and threat actor activity. Langflow scored on all three measures.',
+    caseId: 'CVE-2026-33017', subject: 'Langflow', ink: '#29389b',
+    url: 'https://detectify.com/vulnerability-intel-report-2026',
+  },
+  {
+    outlet: 'Security Now!', date: '2026-11-24', byline: 'Steve Gibson · Episode 1106',
+    title: 'Security Now! examines PHP-FPM request smuggling',
+    summary: 'In his review of the November PHP fixes, Steve Gibson singled out CVE-2026-129289 and explained why it mattered to PHP operators.',
+    caseId: 'CVE-2026-129289', subject: 'PHP-FPM', ink: '#963219',
+    url: 'https://www.grc.com/sn/sn-1106-notes.pdf',
+  },
+  {
     outlet: 'The Hacker News', date: '2026-03-20', byline: 'Ravie Lakshmanan',
     title: 'Critical Langflow Flaw CVE-2026-33017 Triggers Attacks within 20 Hours of Disclosure',
     quote: "“You can't just add an auth requirement without breaking the entire public flows feature.”",
