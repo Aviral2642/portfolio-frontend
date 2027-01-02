@@ -15,7 +15,7 @@ describe('research highlights', () => {
       expect(new URL(c.href).protocol).toBe('https:');
     }
     expect(proxyAdvisory.id).toMatch(/^GHSA-/);
-    expect(findingById(proxyAdvisory.id)).toBeUndefined();
+    expect(findingById('CVE-2026-162896').evidence.map(e => e.url)).toContain(proxyAdvisory.url);
   });
 
   it('plots only sources included in the corresponding case coverage', () => {

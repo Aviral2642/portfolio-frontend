@@ -15,7 +15,7 @@ import Flagship from './Flagship';
 import LongLived from './LongLived';
 import Gallery from './Gallery';
 import {Impact, Credits} from './Impact';
-import {proxyAdvisory, xgboost} from './data/impact';
+import {xgboost} from './data/impact';
 import CampusArt from './CampusArt';
 import Papers from './Papers';
 import Stage from './Stage';
@@ -122,7 +122,12 @@ function Findings() {
       <div>
         <h2 id="find-title" className="st-display find-title" data-rise>{findings.length} published<br/><em>CVEs.</em></h2>
       </div>
-      <p className="st-head-side" data-fade>{criticalCount} Critical CVEs and a separate Critical advisory for OAuth2 Proxy. Each CVE links to its disclosure, fix and public record.</p>
+      <p className="st-head-side" data-fade>{criticalCount} Critical findings across AI platforms, identity infrastructure and PHP.</p>
+    </div>
+    <div className="find-other st-pad">
+      <p className="st-meta">December 31, 2026 · New CVE</p>
+      <Go className="st-link" to="/cve/CVE-2026-162896/">OAuth2 Proxy · 9.3 Critical <Arrow/></Go>
+      <p>VulnCheck credits me as one of six finders. Kyberkit traced the 91 days between the fix and the CVE. Degreed published its assessment for customers.</p>
     </div>
     <Constellation/>
     <div className="find-controls st-pad" role="group" aria-label="Filter CVEs">
@@ -142,11 +147,6 @@ function Findings() {
         </Go>
       </li>)}
     </ol>
-    {['All', 'Critical', 'Identity'].includes(filters[filter][0]) && <div className="find-other st-pad">
-      <p className="st-meta">Additional advisory · Co-reported</p>
-      <Ext href={proxyAdvisory.url}>{proxyAdvisory.product} · {proxyAdvisory.score} {proxyAdvisory.severity} · {proxyAdvisory.id}</Ext>
-      <p>{proxyAdvisory.title}</p>
-    </div>}
     <div className={`find-preview${shown ? ' is-on' : ''}`} ref={preview} style={shown ? {'--accent': themeOf(shown).accent} : undefined} aria-hidden="true">
       {shown && <div className="find-card" key={shown.id}>
         <span className="st-meta">{themeOf(shown).label}</span>

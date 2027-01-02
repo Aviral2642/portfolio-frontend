@@ -1,7 +1,7 @@
 // Published disclosures. Every date, score, version and article below was read
 // from the public source linked next to it (advisory, CVE record, NVD, vendor
 // release, publication). Sections with no data are not rendered.
-import {checkPoint, creditFor, ine, sourceFor, unit42} from './impact.js';
+import {checkPoint, creditFor, ine, proxyAdvisory, sourceFor, unit42} from './impact.js';
 import {blogPosts} from '../../data/blog.js';
 
 const post = id => blogPosts.find(p => p.id === id)?.url;
@@ -13,6 +13,7 @@ export {families, themeOf} from './findingIndex.js';
 const authentik = 'https://github.com/goauthentik/authentik/security/advisories/GHSA-55mc-jpww-xm3p';
 const vulncheck = 'https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization';
 const samba = creditFor('Samba');
+const proxyRelease = 'https://github.com/oauth2-proxy/oauth2-proxy/releases/tag/v7.15.5';
 const sambaRelease = 'https://www.samba.org/samba/history/samba-4.25.4.html';
 const ubuntu = creditFor('Canonical');
 const calCsic = sourceFor('California');
@@ -78,6 +79,8 @@ export const findings = [
       {date: '2026-09-15', event: 'INE publishes a walkthrough with a hands-on lab', url: ine},
     ],
     press: [
+      {outlet: "Detectify", title: "Ranked Langflow fourth among 15 vulnerabilities in its 2026 intelligence report", url: "https://detectify.com/vulnerability-intel-report-2026", kind: "Industry report"},
+      {outlet: "VPNCentral", title: "Named Aviral Srivastava in its account of the Langflow discovery", url: "https://vpncentral.com/critical-langflow-flaw-was-exploited-within-20-hours-exposing-ai-pipelines-to-unauthenticated-rce/", kind: "Named credit"},
       {outlet: 'Unit 42', title: 'Palo Alto Networks documents an AI agent’s failed attempt to exploit the Langflow flaw', url: unit42, date: '2026-07-30', kind: 'Incident report'},
       {outlet: 'BleepingComputer', title: 'Reporting on the AI agent campaign investigated by Unit 42', url: 'https://www.bleepingcomputer.com/news/security/hacker-uses-deepseek-ai-to-autonomously-attack-vulnerable-servers/', date: '2026-07-31', kind: 'Follow-up'},
       {outlet: 'COFFSec', title: 'Langflow among ten impactful CVEs of 2026', url: 'https://coffsec.medium.com/the-10-impactful-cves-of-2026-and-how-each-one-worked-4ae7aa35ec63', date: '2026-12-15', kind: 'Year in review'},
@@ -233,6 +236,7 @@ export const findings = [
       {date: '2026-12-22', event: 'Red Hat publishes the CVE record with my reporter credit', url: cve('CVE-2026-135115')},
     ],
     press: [
+      {outlet: "TrueNAS", title: "Backported the Samba fix for Community and Enterprise systems running SMB", url: "https://security.truenas.com/scale/impact-statements/samba-2026-12-17-security-release/", kind: "Vendor response"},
       {outlet: 'California OES', title: 'California’s Cybersecurity Integration Center includes the local RPC flaw in CAL-CSIC-202612-A-020', url: calCsic, date: '2026-12-22', kind: 'Advisory'},
       {outlet: 'GARNET CSIRT', title: 'Ghana’s research and education network highlights three priority Samba vulnerabilities', url: garnet, date: '2026-12-22', kind: 'Advisory'},
       {outlet: 'Canonical', title: 'Ubuntu’s Samba security notice credits Aviral Srivastava for the local RPC finding', url: ubuntu, date: '2026-12-18', kind: 'Named credit'},
@@ -412,6 +416,9 @@ export const findings = [
       {date: '2026-11-19', event: 'BleepingComputer reports on the release', url: 'https://bleepingcomputer.com/news/security/php-security-updates-fix-18-flaws-including-critical-rce-bugs'},
     ],
     press: [
+      {outlet: "Security Now!", title: "Steve Gibson discussed the PHP-FPM finding in episode 1106", url: "https://www.grc.com/sn/sn-1106-notes.pdf", kind: "Podcast"},
+      {outlet: "Cloudflare", title: "Added a managed WAF rule for PHP-FPM request smuggling, initially in log mode", url: "https://blog.cloudflare.com/phpaftershell-waf-protection/", kind: "Vendor response"},
+      {outlet: "Wordfence", title: "Confirmed unauthenticated code execution in an isolated WordPress lab", url: "https://www.wordfence.com/blog/2026/11/cve-2026-129289-wordpress-php-vulnerabilities/", kind: "Independent validation"},
       {outlet: 'The Hacker News', title: 'To Me, My PHP Admins! Get Ready for a Critical Security Release Coming December 17', url: 'https://thehackernews.com/2026/12/to-me-my-php-admins-get-ready-for.html', date: '2026-12-17', kind: 'Quoted'},
       {outlet: 'PowerSEC', title: 'CVE-2026-129289 and why updating WordPress won’t fix it', url: 'https://powersec.io/blog/cve-2026-129289-wordpress-php-fpm-update', date: '2026-11-22', kind: 'Named credit'},
       {outlet: 'Rhyno', title: 'Two critical PHP remote code execution flaws', url: 'https://rhyno.io/blogs/cybersecurity-news/php-remote-code-execution-flaws-december-2026/', date: '2026-12-18', kind: 'Named credit'},
@@ -825,6 +832,9 @@ export const findings = [
       {date: '2026-06-22', event: 'CVE record and NVD entry published', url: nvd('CVE-2026-53923')},
       {date: '2026-06-29', event: 'vLLM 0.24.0 released with the fix in its notes', url: 'https://github.com/vllm-project/vllm/releases/tag/v0.24.0'},
     ],
+    press: [
+      {outlet: "Red Hat", title: "Included the vLLM CVE in its AI Inference Server 3.3.6 CUDA update", url: "https://access.redhat.com/errata/RHSA-2026:59138", kind: "Vendor response"},
+    ],
     evidence: [
       {kind: 'Credit', label: 'Snyk names me as a vLLM researcher', url: 'https://security.snyk.io/vuln/SNYK-PYTHON-VLLM-17372775'},
       {kind: 'Advisory', label: 'GitHub Security Advisory GHSA-5jv2-g5wq-cmr4', url: 'https://github.com/vllm-project/vllm/security/advisories/GHSA-5jv2-g5wq-cmr4'},
@@ -891,6 +901,53 @@ export const findings = [
       title: 'Tool-call arguments are user input.',
       text: 'The model sits between the user and the tool, and it is easy to treat what it emits as the application’s own output. It is the user’s text after one more transformation. Every tool argument needs the validation a form field would get.',
     },
+  },
+  {
+    id: 'CVE-2026-162896', product: 'OAuth2 Proxy', family: 'identity', score: 9.3, severity: 'Critical',
+    title: 'Authentication bypass in path-based access rules',
+    line: 'The proxy could treat a request as public while the application served a protected resource.',
+    flags: ['Co-reported'], published: '2026-12-31', affected: '7.5.1 through 7.15.4', fixed: '7.15.5', cwe: 'CWE-180',
+    credit: 'Aviral Srivastava, one of six credited finders', vector: 'CVSS 4.0, VulnCheck', entry: 'Path-based authentication exceptions',
+    badges: [
+      {label: 'Finder credit', url: cve('CVE-2026-162896')},
+      {label: 'Upstream advisory', url: proxyAdvisory.url},
+    ],
+    summary: {
+      lead: 'An application behind OAuth2 Proxy could serve private content to a signed-out visitor when the proxy and application disagreed about which route a request identified.',
+      points: [
+        ['Exposure', 'The issue affected deployments that exempted selected routes from authentication using path-based rules.'],
+        ['Severity', 'VulnCheck assigned 9.3 under CVSS 4.0 and 9.1 under CVSS 3.1. The upstream advisory also rates the issue Critical.'],
+        ['Disclosure', 'Maintainers shipped 7.15.5 on October 1. VulnCheck published the CVE on December 31, 91 days later.'],
+      ],
+    },
+    path: [
+      {actor: 'Visitor', action: 'A signed-out visitor requests an application page.', side: OUT},
+      {actor: 'Patched proxy', action: 'The proxy evaluates authentication exceptions against the canonical path.', side: IN},
+      {actor: 'Protected page', action: 'A request for a protected route must pass the configured authentication check.', side: IN},
+    ],
+    rootCause: 'The authentication exception and the upstream route could use different interpretations of the same request path.',
+    boundary: 'OAuth2 Proxy decides whether a visitor must sign in. The application relies on that decision for the resource it serves.',
+    fix: 'Version 7.15.5 makes path handling consistent for authentication exceptions. Operators should review their existing exceptions when upgrading.',
+    timeline: [
+      {date: '2026-10-01', event: 'Maintainers publish the advisory and release the fix in 7.15.5', url: proxyRelease},
+      {date: '2026-12-31', event: 'VulnCheck publishes the CVE and credits six finders', url: cve('CVE-2026-162896')},
+    ],
+    press: [
+      {outlet: 'Kyberkit', title: 'How 91 days passed between the fix and the CVE publication', kind: 'News coverage', date: '2026-12-31', url: 'https://kyberkit.com/en/articles/oauth2-proxy-cve-2026-162896-skip-auth-bypass'},
+      {outlet: 'Degreed', title: 'Customer assessment found production unaffected and internal use already patched', kind: 'Customer statement', url: 'https://degreed.zendesk.com/hc/en-us/articles/32960251661084-Degreed-Not-Impacted-by-OAuth2-Proxy-Vulnerability-CVE-2026-162896'},
+      {outlet: 'Valitron AB', title: 'Swedish security firm briefs operators on the authentication bypass', kind: 'Security bulletin', url: 'https://www.valitron.se/lang/en/news/2026-12-31-oauth2-proxy-cve-2026-162896/'},
+      {outlet: 'Walterstein', title: 'Critical alert on the affected versions and deployment settings', kind: 'Security alert', url: 'https://walterstein.eu/en/security-alerts/oauth2-proxy-cve-2026-162896'},
+      {outlet: 'ThreatsEye', title: 'How the proxy and the application could disagree on a route', kind: 'Technical coverage', url: 'https://www.threatseye.io/blog/oauth2-proxy-skip-auth-flaw-two-readings-of-one-url-let-attackers-walk-past-logi'},
+      {outlet: 'Red Hat', title: 'Product security assessment for CVE-2026-162896', kind: 'Vendor advisory', url: 'https://access.redhat.com/security/cve/CVE-2026-162896'},
+    ],
+    evidence: [
+      {kind: 'CVE record', label: 'Finder credits and both CVSS scores', url: cve('CVE-2026-162896')},
+      {kind: 'Advisory', label: 'Maintainers’ original GitHub security advisory', url: proxyAdvisory.url},
+      {kind: 'Release', label: 'OAuth2 Proxy 7.15.5', url: proxyRelease},
+      {kind: 'CNA', label: 'VulnCheck advisory', url: 'https://www.vulncheck.com/advisories/oauth2-proxy-7.5.1-before-7.15.5-authentication-bypass-via-skip-auth-path-matching'},
+      {kind: 'NVD', label: 'National Vulnerability Database', url: nvd('CVE-2026-162896')},
+    ],
+    pattern: {title: 'Which route did the proxy authorize?', text: 'A gateway’s access decision has to follow the resource all the way to the application. This matters wherever private and public routes share a backend.'},
   },
 ];
 

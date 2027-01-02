@@ -10,7 +10,7 @@ const {findings} = await import('../src/studio/data/findings.js');
 const {SITE, HOME_TITLE, HOME_DESCRIPTION, caseTitle, caseDescription, caseUrl} = await import('../src/studio/data/caseMeta.js');
 const {families} = await import('../src/studio/data/findingIndex.js');
 const {reviews} = await import('../src/studio/data/reviews.js');
-const {flagship, longLived, coverage, outcomes, contributions, citations, proxyAdvisory} = await import('../src/studio/data/impact.js');
+const {flagship, longLived, coverage, outcomes, contributions, citations} = await import('../src/studio/data/impact.js');
 const {march, editions, cactus, chapters} = await import('../src/studio/data/stories.js');
 const {media, scholarProfile} = await import('../src/studio/data/media.js');
 const {projects} = await import('../src/data/projects.js');
@@ -82,7 +82,7 @@ const homePre = `
 <section id="long-lived"><h2>A decade in plain sight</h2>${list(longLived.map(h => link(`/cve/${h.id}/`, h.name + ' · ' + h.age + ' years') + ' ' + esc(h.impact) + ' ' + link(h.href, h.source)))}</section>
 <section id="impact"><h2>After disclosure</h2>${list([...coverage, ...outcomes].map(c => link(c.url, c.outlet || c.name) + ' · ' + esc(c.detail)))}</section>
 <section id="credits"><h2>In their words</h2>${list(citations.map(c => link(c.url, c.source) + ' · ' + esc(c.context) + ' · ' + (c.speaker ? esc(c.speaker) + ' · ' : '') + '“' + esc(c.quote) + '”'))}</section>
-<section id="findings"><h2>Vulnerability disclosures</h2><p>${findings.length} published CVEs, including ${findings.filter(f => f.severity === 'Critical').length} Critical. Additional Critical advisory · ${link(proxyAdvisory.url, proxyAdvisory.product + ' · ' + proxyAdvisory.id)}.</p>${list(findings.map(findingLine), 'ol')}</section>
+<section id="findings"><h2>Vulnerability disclosures</h2><p>${findings.length} published CVEs, including ${findings.filter(f => f.severity === 'Critical').length} Critical. Latest publication · ${link('/cve/CVE-2026-162896/', 'OAuth2 Proxy, CVE-2026-162896')} (9.3 Critical).</p>${list(findings.map(findingLine), 'ol')}</section>
 <section><h2>Research archive: exploits and analysis</h2><p>${exploits.length} analyses of Linux kernel n-days and AI infrastructure vulnerabilities, with root cause, reproduction and detection notes. ${link('/exploits/', 'Open the archive')}.</p></section>
 <section id="recognition"><h2>Recognition</h2>${list([
     'Pwnie Awards 2026 nominee, Best Server-Side / Cloud Bug, for the Langflow research',
@@ -126,7 +126,7 @@ for (const f of findings) {
 <article><h1>${esc(f.id)}: ${esc(f.product)}. ${esc(f.title)}</h1><p>${esc(f.line)}</p>
 <dl><dt>Severity</dt><dd>${typeof f.score === 'number' ? `CVSS ${f.score}, ` : ''}${esc(f.severity)}</dd><dt>Class</dt><dd>${esc(families[f.family].label)}</dd><dt>Affected</dt><dd>${esc(f.affected)}</dd><dt>Fixed in</dt><dd>${esc(f.fixed)}</dd><dt>Weakness</dt><dd>${esc(f.cwe)}</dd><dt>Entry point</dt><dd>${esc(f.entry)}</dd><dt>Disclosed</dt><dd><time datetime="${f.published}">${f.published}</time></dd><dt>Credit</dt><dd>${esc(f.credit)}</dd></dl>
 <h2>In plain terms</h2><p>${esc(f.summary.lead)}</p>${f.summary.points.map(([k, v]) => `<h3>${esc(k)}</h3><p>${esc(v)}</p>`).join('')}
-<h2>${f.family === 'identity' && ['Samba','authentik'].includes(f.product) ? 'How the fix works' : 'How it works, step by step'}</h2>${list(f.path.map(s => `<strong>${esc(s.actor)}.</strong> ${esc(s.action)}`), 'ol')}
+<h2>${f.family === 'identity' && ['Samba','authentik','OAuth2 Proxy'].includes(f.product) ? 'How the fix works' : 'How it works, step by step'}</h2>${list(f.path.map(s => `<strong>${esc(s.actor)}.</strong> ${esc(s.action)}`), 'ol')}
 <h3>Root cause</h3><p>${esc(f.rootCause)}</p><h3>The trust boundary that failed</h3><p>${esc(f.boundary)}</p><h3>The fix</h3><p>${esc(f.fix)}</p>
 <section id="cv-lab"><h2>Patch review</h2><p>${esc(review.invariant)}</p><p>${esc(review.before)}</p><p>${esc(review.after)}</p>
 <h3>Expected behavior after patching</h3>${list(review.checks.map(c => `<strong>${esc(c.name)}</strong> ${esc(c.input)} ${esc(c.expected)} ${esc(c.why)}`), 'ol')}

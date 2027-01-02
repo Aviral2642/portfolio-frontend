@@ -1,5 +1,5 @@
 // Small analytic meshes. Every surface lives on a unit sphere and shares one
-// context so the map can render all fourteen pieces with a single depth buffer.
+// context so the map can render all pieces with a single depth buffer.
 const {sin, cos, PI, hypot} = Math;
 const tau = PI * 2;
 const unit = v => {
@@ -38,6 +38,7 @@ function crystal(powerXY, powerZ, grooves = 0) {
 }
 const forms = {
   33017: knot(2, 3, .18),
+  162896: ring(3, .31, .18),
   160086: ring(2, .26, u => .17 + .1*cos(4*u)),
   135115: tube(u => {
     const r = .62 + .24*cos(7*u);

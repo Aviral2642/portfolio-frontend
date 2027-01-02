@@ -11,4 +11,4 @@ export const caseDescription = finding => {
   return text.length > 300 ? `${finding.line} ${score}`.trim() : text;
 };
 export const HOME_TITLE = 'Aviral Srivastava | Product Security Engineer & Vulnerability Researcher';
-export const HOME_DESCRIPTION = 'Amazon security engineer and 2026 Pwnie Awards nominee. 14 published CVEs across Langflow, PHP-FPM, Samba, authentik, Apache HTTP Server and AI infrastructure.';
+export const HOME_DESCRIPTION = 'Amazon security engineer and 2026 Pwnie Awards nominee. 15 published CVEs, including four Critical findings in Langflow, authentik, OAuth2 Proxy and PHP-FPM.';

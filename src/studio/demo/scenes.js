@@ -602,6 +602,14 @@ const samba = identityCheck({
 });
 
 export default {
+  'CVE-2026-162896': identityCheck({
+    intro: 'Follow a signed-out request through the route check in OAuth2 Proxy 7.15.5.',
+    acts: [
+      {label: 'Visitor', value: 'Signed out', text: 'A visitor opens a protected application page.'},
+      {label: 'Route', value: 'Protected', text: 'The proxy checks the canonical path against the public route exceptions.'},
+      {label: 'Decision', value: 'Sign in', text: 'The gateway requires authentication before the visitor can reach the page.'},
+    ],
+  }),
   'CVE-2026-160086': authentik,
   'CVE-2026-135115': samba,
   'CVE-2026-33017': langflow,

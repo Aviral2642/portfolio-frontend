@@ -17,6 +17,14 @@ export const reviews = Object.fromEntries([
     check('Extra field', 'builder.data == None', 'A test fixture includes a redundant data field alongside the normal input.', 'The builder still receives data=None. The saved component list stays identical.', 'This checks the argument at the handler boundary. A successful HTTP response alone cannot establish which graph ran.'),
     check('New revision', 'output.label == revision_2.label', 'The owner saves a second revision with a different output label and publishes it.', 'A new public run reflects the label from the second revision.', 'This distinguishes a database lookup from a cached or hard-coded copy of the original graph.')),
 
+  review('CVE-2026-162896', 'Advisory', 'OAuth2 Proxy security advisory', 'Route policy',
+    'A public exception applies only to the route the application will serve.',
+    'Two layers could disagree about which route a request selected.',
+    'Version 7.15.5 uses consistent path handling when evaluating authentication exceptions.',
+    check('Public route', 'public_page.visible == true', 'A signed-out visitor opens an intentionally public page.', 'The visitor can read the public page.', 'The fix preserves the intended exception.'),
+    check('Private route', 'private_page.visible == false', 'A signed-out visitor opens a protected page.', 'The gateway requires authentication.', 'A protected resource must stay behind the login check.'),
+    check('Signed-in visitor', 'resource.user == session.user', 'An authorized visitor opens the same private page.', 'The application serves the page for the authenticated session.', 'An authorized request must continue to work after the upgrade.')),
+
   review('CVE-2026-160086', 'Advisory', 'authentik security advisory', 'Forward auth',
     'In nginx forward auth, the access decision must cover the exact resource the upstream application serves.',
     'The proxy and the authentik outpost could disagree about which resource a URL represented. A protected view could lose its login requirement.',

@@ -12,6 +12,7 @@ export const families = {
 
 // Each case has its own colour, hero field and seed; the family supplies the class label.
 const looks = {
+  'CVE-2026-162896': {accent: '#62e4c3', mode: 1, seed: 13.2},
   'CVE-2026-33017': {accent: '#ff5630', mode: 5, seed: 2.3},
   'CVE-2026-160086': {accent: '#5cdeff', mode: 1, seed: 8.9},
   'CVE-2026-135115': {accent: '#ffba61', mode: 3, seed: 10.5},
@@ -44,4 +45,5 @@ export const findingIndex = [
   {"id":"CVE-2026-73084","product":"Activepieces","family":"identity","score":6.1,"severity":"Medium","title":"Reflected XSS in the OAuth redirect endpoint","line":"The OAuth callback page wrote a query parameter straight into an inline script.","flags":["Co-reported"]},
   {"id":"CVE-2026-53923","product":"vLLM","family":"memory","score":5.3,"severity":"Medium","title":"Cross-tenant GPU memory disclosure","line":"A 32-bit element count in the GGUF kernels left part of a GPU buffer holding another request’s data.","flags":["Sole reporter"]},
   {"id":"CVE-2026-32628","product":"AnythingLLM","family":"data","score":7.7,"severity":"High","title":"SQL injection through an agent tool call","line":"A table name chosen by the model, steered by the user, was pasted into a SQL query.","flags":["Sole reporter"]},
+  {"id":"CVE-2026-162896","product":"OAuth2 Proxy","family":"identity","score":9.3,"severity":"Critical","title":"Authentication bypass in path-based access rules","line":"The proxy could treat a request as public while the application served a protected resource.","flags":["Co-reported"]},
 ];

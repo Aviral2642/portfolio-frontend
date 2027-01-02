@@ -229,7 +229,7 @@
 .find-controls button { min-height: 46px; color: var(--ink-2); font-size: 1rem; font-weight: 600; }
 .find-controls button span { font-family: var(--f-mono); font-size: .7rem; vertical-align: super; margin-left: .25em; }
 .find-controls button:is([aria-pressed=true],:hover) { color: var(--accent); }
-.find-other { margin-top: 3rem; }
+.find-other { margin-block: 2rem; max-width: 68rem; }
 .find-other .st-link { font-size: var(--t-sub); margin-block: .3rem; }
 .find-other p { color: var(--ink-2); }
 .exp-scope { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-block: clamp(2rem, 5vw, 5rem); }

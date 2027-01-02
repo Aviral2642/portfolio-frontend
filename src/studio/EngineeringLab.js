@@ -11,6 +11,7 @@ const surface = 'M-150 0 L0 -75 150 0 0 75Z';
 // numbered check. The exploded model is conceptual, not an execution trace.
 const layers = {
   'Graph builder': ['Stored graph', 'Public input', 'Revision lookup'],
+  'Route policy': ['Public route', 'Private route', 'Visitor session'],
   'Forward auth': ['Visitor session', 'Route policy', 'Session owner'],
   'RPC identity': ['Peer credentials', 'Service identity', 'Server role'],
   'TLS callback': ['Client certificate', 'Access decision', 'Request reference'],
